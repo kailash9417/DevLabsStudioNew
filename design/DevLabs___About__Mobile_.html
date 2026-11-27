@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fcf9f8;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed": "#051e2b", "surface-variant": "#e5e2e1", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb59d", "on-tertiary": "#ffffff", "surface-container-highest": "#e5e2e1", "on-background": "#1c1b1b", "surface-tint": "#0054d6", "surface-container-high": "#ebe7e7", "surface-container-low": "#f6f3f2", "outline": "#727687", "surface-container": "#f0edec", "on-secondary-container": "#4f6575", "error-container": "#ffdad6", "background": "#fcf9f8", "on-surface-variant": "#424656", "tertiary": "#a33200", "surface-dim": "#dcd9d9", "inverse-surface": "#313030", "primary-fixed-dim": "#b3c5ff", "inverse-on-surface": "#f3f0ef", "on-tertiary-container": "#fff6f4", "primary": "#0050cb", "secondary-fixed-dim": "#b2cadb", "on-primary-fixed": "#001849", "outline-variant": "#c2c6d8", "surface-bright": "#fcf9f8", "primary-container": "#0066ff", "inverse-primary": "#b3c5ff", "on-primary-fixed-variant": "#003fa4", "tertiary-container": "#cc4204", "secondary": "#4b6170", "secondary-fixed": "#cee6f8", "on-primary": "#ffffff", "primary-fixed": "#dae1ff", "surface-container-lowest": "#ffffff", "canvas-alabaster": "#F5F5F3", "on-tertiary-fixed": "#390c00", "surface": "#fcf9f8", "on-surface": "#1c1b1b", "on-primary-container": "#f8f7ff", "on-secondary-fixed-variant": "#334958", "secondary-container": "#cbe3f5", "tertiary-fixed": "#ffdbd0", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-tertiary-fixed-variant": "#832600", "on-error": "#ffffff" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "space-lg": "1.5rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "gutter": "1.5rem", "space-sm": "0.5rem" }, fontFamily: { "label-lg": ["Inter"], "display-lg": ["Space Grotesk"], "body-lg": ["Inter"], "body-sm": ["Inter"], "display-lg-mobile": ["Space Grotesk"], "label-sm": ["Inter"], "headline-lg-mobile": ["Space Grotesk"], "headline-lg": ["Space Grotesk"], "title-md": ["Inter"], "headline-md": ["Space Grotesk"], "body-md": ["Inter"], "headline-sm": ["Space Grotesk"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "title-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "500" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen relative antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-gutter flex items-center justify-between"><a class="flex items-center gap-space-sm min-h-[44px] min-w-[44px] group" data-path="home" href="#"><div class="w-8 h-8 rounded bg-on-surface flex items-center justify-center"><span class="font-headline-sm text-headline-sm text-surface">D</span></div><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">DevLabs</span></a><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button class="min-h-[44px] px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors flex items-center gap-1.5 text-on-surface" onclick="const drawer=document.getElementById('mobile-drawer'); drawer.classList.toggle('translate-x-full');"><span class="font-label-sm text-label-sm uppercase tracking-wider">Menu +</span></button></div></div></header><div class="fixed inset-0 z-50 bg-surface flex flex-col justify-between p-margin translate-x-full transition-transform duration-300 ease-in-out" id="mobile-drawer"><div class="flex flex-col gap-space-lg"><div class="flex items-center justify-between min-h-[44px]"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Navigation</span><button class="min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')"><span class="material-symbols-outlined">close</span></button></div><nav class="flex flex-col gap-space-md"><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="home" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Home <span class="font-label-sm text-label-sm text-on-surface-variant">01</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="portfolio" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Portfolio <span class="font-label-sm text-label-sm text-on-surface-variant">02</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="process" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Process <span class="font-label-sm text-label-sm text-on-surface-variant">03</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="services" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Services <span class="font-label-sm text-label-sm text-on-surface-variant">04</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="about" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">About <span class="font-label-sm text-label-sm text-on-surface-variant">05</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="contact" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Contact <span class="font-label-sm text-label-sm text-on-surface-variant">06</span></a></nav></div><div class="flex flex-col gap-space-md pt-space-lg pb-safe"><a class="w-full min-h-[44px] bg-primary text-on-primary rounded-lg flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-opacity hover:opacity-90" data-path="request-a-quote" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Request a quote <span class="material-symbols-outlined text-[16px]">north_east</span></a><p class="font-label-sm text-label-sm text-on-surface-variant text-center">37.7749° N, 122.4194° W — Worldwide</p></div></div><main class="flex flex-col relative w-full pt-16 pb-20 bg-surface flex-grow"><div class="flex flex-col w-full px-margin pb-space-lg gap-space-xl">
+<!-- Eyebrow & Hero Header -->
+<section class="flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-2 self-start px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">About DevLabs / The Studio</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">
+        Independent studio. Obsessed with craft.
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Architecting resilient digital systems, uncompromising typography, and hyper-fluid software for visionary founders worldwide.
+      </p>
+</div>
+<!-- Location Pills -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<div class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
+<span class="font-label-sm text-label-sm font-medium">San Francisco, CA</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-primary">domain</span>
+<span class="font-label-sm text-label-sm font-medium">Dover, DE (HQ)</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[15px] text-primary">public</span>
+<span class="font-label-sm text-label-sm font-medium">Global Timezone Distribution</span>
+</div>
+</div>
+</section>
+<!-- Studio Environment Hero Card -->
+<section class="relative w-full rounded-xl overflow-hidden shadow-sm bg-surface-container-high">
+<div class="bg-cover bg-center w-full h-72 relative flex flex-col justify-end p-space-md" data-alt="Monochrome architectural photograph of a high-ceiling minimalist tech studio interior in San Francisco. Industrial brushed concrete floors, mid-century walnut workbenches with sleek monitor setups, soft natural daylight entering through tall grid windows, warm muted shadows, pristine quiet luxury software laboratory vibe." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvNPCTHeCG85DiYggZCWtG3Xyz95BDuc8m_KVOKwQVz-afpx9FKPhbl5VKSOZDgZFeEW0LCrNxE6BsVVGtoOH-RnNm3dtISPqHmh0dGSW-0VLHbk6mEG92Y1j-TLoKCBlBeGVKe4F89eGaEhzrLfgPIyF5WCAXZdlQy-9f4LY9f6qgjaqsQJwCNDeam9hckv_Iw4HlcwI3qseNDpibZHHmsQMh3ejPUefAUdnU-Y4')">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/40 to-transparent"></div>
+<div class="relative z-10 flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-widest font-semibold flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> Atelier 01 / SF
+        </span>
+<p class="font-title-md text-title-md text-surface font-semibold leading-snug">
+          Where precision engineering meets pure typography.
+        </p>
+</div>
+</div>
+</section>
+<!-- Core Principle & Studio Metrics -->
+<section class="flex flex-col gap-space-md rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Philosophy</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Small team, direct impact.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        No client managers, no bloated handoffs. You work directly with senior architects and design technologists who write every line of production code.
+      </p>
+</div>
+<!-- Studio Metrics Grid -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="flex flex-col p-space-sm rounded bg-surface-container-low">
+<span class="font-headline-md text-headline-md text-primary font-bold">2021</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Studio Founded</span>
+</div>
+<div class="flex flex-col p-space-sm rounded bg-surface-container-low">
+<span class="font-headline-md text-headline-md text-primary font-bold">40+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Products Shipped</span>
+</div>
+<div class="flex flex-col p-space-sm rounded bg-surface-container-low">
+<span class="font-headline-md text-headline-md text-primary font-bold">100%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">In-house Execution</span>
+</div>
+<div class="flex flex-col p-space-sm rounded bg-surface-container-low">
+<span class="font-headline-md text-headline-md text-primary font-bold">Global</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">US / Europe / Asia</span>
+</div>
+</div>
+</section>
+<!-- Quote Block -->
+<section class="relative rounded-xl bg-on-surface text-surface p-space-lg overflow-hidden shadow-md">
+<div class="absolute -right-4 -bottom-6 opacity-10 pointer-events-none select-none text-surface">
+<span class="material-symbols-outlined text-[140px]">format_quote</span>
+</div>
+<div class="flex flex-col gap-space-md relative z-10">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">terminal</span>
+</div>
+<blockquote class="font-title-md text-title-md text-surface font-normal leading-relaxed">
+        “Eliminate unnecessary layers. Speak directly in prototypes, code, and provable latency metrics.”
+      </blockquote>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<span class="font-label-sm text-label-sm text-secondary-fixed tracking-wider uppercase">Operating Manifesto</span>
+<span class="font-label-sm text-label-sm text-surface-variant">DevLabs Protocol v4.2</span>
+</div>
+</div>
+</section>
+<!-- 4 Operating Pillars -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">How We Build</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Operating Pillars</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Pillar 1 -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-primary">01</span>
+<span class="material-symbols-outlined text-primary text-[18px]">brush</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Purity of craft</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          We obsess over micro-rhythms, pixel alignments, sub-millisecond transition timings, and clean visual hierarchy that feels weightless.
+        </p>
+</div>
+<!-- Pillar 2 -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-primary">02</span>
+<span class="material-symbols-outlined text-primary text-[18px]">memory</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Engineering rigor</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Deterministic state management, end-to-end type safety, zero layout shifts, and bulletproof infrastructure that scales on demand.
+        </p>
+</div>
+<!-- Pillar 3 -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-primary">03</span>
+<span class="material-symbols-outlined text-primary text-[18px]">visibility</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Radical transparency</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Live staging previews, open pull request reviews, raw performance benchmarking, and asynchronous video telemetry every Friday.
+        </p>
+</div>
+<!-- Pillar 4 -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-primary">04</span>
+<span class="material-symbols-outlined text-primary text-[18px]">speed</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Speed without compromise</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Rapid architectural sprints delivering usable, benchmarked software in weeks, never trapped in endless discovery slide decks.
+        </p>
+</div>
+</div>
+</section>
+<!-- Studio Leadership Cards -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Personnel</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Studio Leadership</h2>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Leader 1 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm">
+<div class="relative w-full h-56 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="High contrast black and white portrait of Alex Devlin, a technical director in his late thirties with glasses and a black merino turtleneck, looking thoughtfully aside. Studio lighting with clean soft ambient glow, minimal background, editorial tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaZTU5TgnR39IhLa0XIBWee0XQE0deyLkDoYFW4tz9QH9HRVtvDrwxtf9PioTcn175wHByjhF0UsP2iBCEnXjBsGxmLgqA8rOPA587QpJIrdOlrKi8q81yOfxUESxt0NrDa1tiQsx0gHKWmqVHib5C6HszOoSbfQ3qp2VSF1w6dkKmCvFbyEoD4Z_ktfXFEHJ800eJaDFBFB4s2rO0QcpVqsp0d39ll-azZhAB9_E"/>
+<div class="absolute bottom-2 left-2 px-space-xs py-0.5 rounded bg-on-surface/80 backdrop-blur-md">
+<span class="font-label-sm text-label-sm text-surface font-mono text-[11px]">SF • UTC-7</span>
+</div>
+</div>
+<div class="flex flex-col p-space-md gap-space-xs">
+<div class="flex items-baseline justify-between">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Alex Devlin</h3>
+<span class="font-label-sm text-label-sm text-primary font-medium">Founder</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Technical Director</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+            Former distributed systems engineer at Stripe and NeXT. Obsessed with high-throughput microkernels, compilers, and pixel-exact design execution.
+          </p>
+<div class="flex items-center gap-space-xs pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Rust</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Wasm</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Architecture</span>
+</div>
+</div>
+</div>
+<!-- Leader 2 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm">
+<div class="relative w-full h-56 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Editorial monochrome portrait of Elena Rostova, a design director in her early thirties with sleek architectural hair, wearing a structured dark coat. Dramatic cinematic sidelight, crisp contrast, minimalist gallery background, clean modern visual director aura." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS2hTkK6RjmjAjDTY7wXz5r-i_fY4zuPa7ZXwH_Gbd-ZDkUV9JZr1qIAl6Q1wVXBxMXkdPQOPsRhBbY8lz86yPplDp5zCidEq6bovfzcO2981vponvEniIHKO-t6Zeh97YbFoqPv-Rgs7KBMKGrw_YAvq0MiZlNcoaDJlXQVAUC0-cBMFuwqrRfn_xugnTXNcXUWrRF5M71P-kJHVvstaihz5yR4Gz_yaoOyjWSo4"/>
+<div class="absolute bottom-2 left-2 px-space-xs py-0.5 rounded bg-on-surface/80 backdrop-blur-md">
+<span class="font-label-sm text-label-sm text-surface font-mono text-[11px]">SF • UTC-7</span>
+</div>
+</div>
+<div class="flex flex-col p-space-md gap-space-xs">
+<div class="flex items-baseline justify-between">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Elena Rostova</h3>
+<span class="font-label-sm text-label-sm text-primary font-medium">Partner</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Design Director</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+            Pioneered kinetic design token structures across leading fintech suites. Blends Swiss typography heritage with interactive canvas rendering.
+          </p>
+<div class="flex items-center gap-space-xs pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Typography</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Spatial UI</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Design Systems</span>
+</div>
+</div>
+</div>
+<!-- Leader 3 -->
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm">
+<div class="relative w-full h-56 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Striking black and white close portrait of Marcus Chen, a lead systems architect in his mid thirties, sharp focus, wearing minimalist technical gear. Background with subtle blurred code screen reflections, quiet confidence, crisp studio light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnGBjx9upU158wSXoe6S3FgiR0oaf66aAH9LJyMc0LBTeBAQg_X_xSS3AQQtW04l3SSIqZj8SrRar0aWLcY1o67CJAxYTwBHiJuHnRNctVWXkTA8t-Ga4fMfKCFf08191FVOQd7a2uLSTbCJ8GBkUo6pH95nCDu6-PlZ_ktLDR963jkSrGFLraI3DFUT_mGEzJIVL2daIo4wYYdB6Vgz08Rcp6GjSbJm9cy0t6CfQ"/>
+<div class="absolute bottom-2 left-2 px-space-xs py-0.5 rounded bg-on-surface/80 backdrop-blur-md">
+<span class="font-label-sm text-label-sm text-surface font-mono text-[11px]">DE • UTC-4</span>
+</div>
+</div>
+<div class="flex flex-col p-space-md gap-space-xs">
+<div class="flex items-baseline justify-between">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Marcus Chen</h3>
+<span class="font-label-sm text-label-sm text-primary font-medium">Core</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Lead Systems Architect</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+            Specialist in low-latency WebGL pipelines, concurrent WebSockets, and real-time multiplayer sync engines across native and mobile web surfaces.
+          </p>
+<div class="flex items-center gap-space-xs pt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">WebGL</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Edge Computing</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Real-time</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Studio Coordinates Cards -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Presence</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Studio Coordinates</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- San Francisco -->
+<div class="flex flex-col p-space-md rounded-xl bg-surface-container-lowest shadow-sm gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">San Francisco</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Design &amp; Prototyping Lab</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-mono">37.7749° N</span>
+</div>
+<div class="w-full h-32 rounded bg-cover bg-center overflow-hidden" data-location="San Francisco, CA" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZNJIQHvogZVO6puVguWgQh-khjFDtBTCVJ6CnvC43JA2XwICYBHHZxoVKbAfK9McGYdNBbFRP96Kz6UNh0L9Piy-cazIgS1f09uPgSBOioiRc_Ld5MHwKlfYWwR1HkqeblIXTODmLUHe_zpu1QDWWKF6-lE5GbSFBYL6uOzn8YXtCTlXmOzn2WAbWLOIktL-pHHotM83ytS-H8Qy3chGYfJHdprW3Q_mqvIVIAWY')"></div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1">
+<span class="font-label-sm text-label-sm">Mission District, 18th St</span>
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-0.5">
+            Active Hub <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+</span>
+</div>
+</div>
+<!-- Dover, DE -->
+<div class="flex flex-col p-space-md rounded-xl bg-surface-container-lowest shadow-sm gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">corporate_fare</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold">Dover, Delaware</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Global HQ &amp; Operations</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-mono">39.1582° N</span>
+</div>
+<div class="w-full h-32 rounded bg-cover bg-center overflow-hidden" data-location="Dover, Delaware" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuClVD9Z5It5kuA538vONG-bS9Bxq2A2LQYDTVBmkCH5Yj5-e8CMY5_e87SjrcoOBD4daCou3qIiB4gVnrFNVtZdWBuKDc6s9mTcGouTiUz-x8fRPJinszcINvrMujaA04x-VfOgt3viftbGsFgeh54kzA1VYSk0JsCKnubHtU5sAtEDCSlDpRo8ePykkEf3KSd_XhDs1TKW5LebVuytbYoDWkMomC4meFwDedTLpA8')"></div>
+<div class="flex items-center justify-between text-on-surface-variant pt-1">
+<span class="font-label-sm text-label-sm">Loockerman Street Suite</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Headquarters</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Closing Project CTA Card -->
+<section class="rounded-xl bg-primary text-on-primary p-space-lg shadow-md flex flex-col gap-space-md relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container/40 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex flex-col gap-space-xs relative z-10">
+<div class="inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded bg-on-primary/10 self-start text-on-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-bright"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Next Cycle Q3/Q4</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-primary">
+        Ready to build software that defies conventions?
+      </h2>
+<p class="font-body-sm text-body-sm text-primary-fixed">
+        We take on only 3 concurrent client engagements to maintain uncompromising quality. Tell us what you are making.
+      </p>
+</div>
+<div class="pt-space-xs flex flex-col gap-space-xs relative z-10">
+<a class="w-full min-h-[44px] bg-surface text-primary rounded-lg flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-transform active:scale-[0.98] shadow-sm hover:bg-surface-bright font-semibold" data-path="request-a-quote" href="#">
+<span>Request a quote</span>
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+<span class="font-label-sm text-label-sm text-center text-primary-fixed pt-1">
+        Typical initial response within 4 hours
+      </span>
+</div>
+</section>
+</div>
+<script>
+  (function initAboutInteractions() {
+    const cards = document.querySelectorAll('.hover-pill');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('bg-secondary-container');
+      });
+    });
+  })();
+</script><footer class="w-full bg-surface-container-low mt-space-xl p-margin flex flex-col gap-space-lg"><div class="flex flex-col gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Newsletter</span><p class="font-body-sm text-body-sm text-on-surface-variant">Technical reflections, design engineering, and studio changelogs.</p><form class="flex items-center gap-space-xs mt-space-xs" onsubmit="event.preventDefault();"><input class="flex-grow min-h-[44px] px-space-sm bg-surface-container-lowest rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary" placeholder="engineer@domain.com" type="email"/><button class="min-h-[44px] px-space-md bg-on-surface text-surface rounded-lg font-label-sm text-label-sm transition-opacity hover:opacity-90" type="submit">Join</button></form></div><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Index</span><div class="grid grid-cols-2 gap-space-sm"><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="portfolio" href="#">Portfolio</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="process" href="#">Process</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="services" href="#">Services</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="about" href="#">About</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="contact" href="#">Contact</a><a class="font-body-sm text-body-sm text-primary flex items-center gap-0.5" data-path="request-a-quote" href="#">Quote ↗</a></div></div><div class="flex flex-col gap-space-xs pt-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Studio Coordinates</span><p class="font-body-sm text-body-sm text-on-surface">37.7749° N, 122.4194° W</p><p class="font-body-sm text-body-sm text-on-surface-variant">San Francisco / Remote globally</p></div><div class="flex flex-col gap-space-xs pt-space-sm"><p class="font-label-sm text-label-sm text-on-surface-variant">© 2026 DevLabs Studio. All rights reserved. Independent studio. Working worldwide.</p></div></footer></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.03)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-20 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-sm text-label-sm mt-1">Studio</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[20px]">layers</span><span class="font-label-sm text-label-sm mt-1">Work</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="process" href="#"><span class="material-symbols-outlined text-[20px]">account_tree</span><span class="font-label-sm text-label-sm mt-1">Process</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span class="font-label-sm text-label-sm mt-1">Services</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#"><span class="material-symbols-outlined text-[20px]">mail</span><span class="font-label-sm text-label-sm mt-1">Contact</span></a></div></nav></body></html>

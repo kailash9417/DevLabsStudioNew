@@ -1,0 +1,111 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. DevLabs — Ascenta Studio Replica — Initial Screen
+2. DevLabs — Portfolio
+3. DevLabs — Process
+4. DevLabs — Services
+5. DevLabs — About
+6. DevLabs — Contact
+7. DevLabs — Home (Mobile)
+8. DevLabs — Portfolio (Mobile)
+9. DevLabs — Process (Mobile)
+10. DevLabs — About (Mobile)
+11. DevLabs — Contact (Mobile)
+12. DevLabs — Services (Mobile)
+
+### Navigation Flow
+- DevLabs — Contact:
+  - Element (xpath: `//header//a[@data-path='portfolio' and contains(@class, 'group')]`) → DevLabs — Ascenta Studio Replica (push_back transition)
+  - Element (xpath: `//header//nav//a[@data-path='portfolio']`) → DevLabs — Portfolio (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='process']`) → DevLabs — Process (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='services']`) → DevLabs — Services (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='about']`) → DevLabs — About (none transition)
+- DevLabs — Contact (Mobile):
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='home']`) → DevLabs — Home (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='portfolio']`) → DevLabs — Portfolio (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='process']`) → DevLabs — Process (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='services']`) → DevLabs — Services (Mobile) (none transition)
+- DevLabs — Process (Mobile):
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='home']`) → DevLabs — Home (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='portfolio']`) → DevLabs — Portfolio (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='services']`) → DevLabs — Services (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='contact']`) → DevLabs — Contact (Mobile) (none transition)
+  - Element (xpath: `//a[@data-path='request-a-quote']`) → DevLabs — Contact (Mobile) (push transition)
+- DevLabs — Process:
+  - Element (xpath: `//header//a[@data-path='portfolio' and contains(@class, 'group')]`) → DevLabs — Ascenta Studio Replica (push_back transition)
+  - Element (xpath: `//header//nav//a[@data-path='portfolio']`) → DevLabs — Portfolio (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='services']`) → DevLabs — Services (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='about']`) → DevLabs — About (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='contact']`) → DevLabs — Contact (none transition)
+  - Element (xpath: `//header//a[contains(., 'Request a quote')]`) → DevLabs — Contact (push transition)
+  - Element (xpath: `//main//a[contains(., 'Request your quote')]`) → DevLabs — Contact (push transition)
+- DevLabs — Services (Mobile):
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='home']`) → DevLabs — Home (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='portfolio']`) → DevLabs — Portfolio (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='process']`) → DevLabs — Process (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='contact']`) → DevLabs — Contact (Mobile) (none transition)
+  - Element (xpath: `//a[@data-path='request-a-quote']`) → DevLabs — Contact (Mobile) (push transition)
+- DevLabs — Portfolio (Mobile):
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='home']`) → DevLabs — Home (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='process']`) → DevLabs — Process (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='services']`) → DevLabs — Services (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='contact']`) → DevLabs — Contact (Mobile) (none transition)
+  - Element (xpath: `//a[@data-path='request-a-quote']`) → DevLabs — Contact (Mobile) (push transition)
+- DevLabs — About (Mobile):
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='home']`) → DevLabs — Home (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='portfolio']`) → DevLabs — Portfolio (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='process']`) → DevLabs — Process (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='services']`) → DevLabs — Services (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='contact']`) → DevLabs — Contact (Mobile) (none transition)
+  - Element (xpath: `//a[@data-path='request-a-quote']`) → DevLabs — Contact (Mobile) (push transition)
+- DevLabs — Portfolio:
+  - Element (xpath: `//header//a[@data-path='portfolio' and contains(@class, 'group')]`) → DevLabs — Ascenta Studio Replica (push_back transition)
+  - Element (xpath: `//header//nav//a[@data-path='process']`) → DevLabs — Process (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='services']`) → DevLabs — Services (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='about']`) → DevLabs — About (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='contact']`) → DevLabs — Contact (none transition)
+  - Element (xpath: `//header//a[contains(., 'Request a quote')]`) → DevLabs — Contact (push transition)
+  - Element (xpath: `//section//a[contains(., 'Request a quote')]`) → DevLabs — Contact (push transition)
+- DevLabs — Ascenta Studio Replica:
+  - Element (xpath: `//header//nav//a[contains(@href, '#portfolio') or text()='Portfolio']`) → DevLabs — Portfolio (push transition)
+  - Element (xpath: `//header//nav//a[contains(@href, '#process') or text()='Process']`) → DevLabs — Process (push transition)
+  - Element (xpath: `//header//nav//a[contains(@href, '#services') or text()='Services']`) → DevLabs — Services (push transition)
+  - Element (xpath: `//header//nav//a[contains(@href, '#about') or text()='About']`) → DevLabs — About (push transition)
+  - Element (xpath: `//header//nav//a[contains(@href, '#contact') or text()='Contact']`) → DevLabs — Contact (push transition)
+  - Element (xpath: `//header//a[contains(., 'Request a quote')]`) → DevLabs — Contact (push transition)
+  - Element (xpath: `//section[@data-purpose='selected-works']//a[contains(., 'View full portfolio')]`) → DevLabs — Portfolio (push transition)
+- DevLabs — Services:
+  - Element (xpath: `//header//a[@data-path='portfolio' and contains(@class, 'group')]`) → DevLabs — Ascenta Studio Replica (push_back transition)
+  - Element (xpath: `//header//nav//a[@data-path='portfolio']`) → DevLabs — Portfolio (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='process']`) → DevLabs — Process (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='about']`) → DevLabs — About (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='contact']`) → DevLabs — Contact (none transition)
+  - Element (xpath: `//header//a[contains(., 'Request a quote')]`) → DevLabs — Contact (push transition)
+  - Element (xpath: `//main//a[contains(., 'Request an Itemized Quote')]`) → DevLabs — Contact (push transition)
+  - Element (xpath: `//main//a[contains(., 'Explore Work Archive')]`) → DevLabs — Portfolio (push_back transition)
+- DevLabs — About:
+  - Element (xpath: `//header//a[@data-path='portfolio' and contains(@class, 'group')]`) → DevLabs — Ascenta Studio Replica (push_back transition)
+  - Element (xpath: `//header//nav//a[@data-path='portfolio']`) → DevLabs — Portfolio (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='process']`) → DevLabs — Process (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='services']`) → DevLabs — Services (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='contact']`) → DevLabs — Contact (none transition)
+  - Element (xpath: `//header//a[contains(., 'Request a quote')]`) → DevLabs — Contact (push transition)
+  - Element (xpath: `//main//a[@data-path='process']`) → DevLabs — Process (push transition)
+  - Element (xpath: `//main//a[@data-path='contact' and contains(., 'Request a quote')]`) → DevLabs — Contact (push transition)
+- DevLabs — Home (Mobile):
+  - Element (xpath: `//div[@id='mobile-drawer']//a[@data-path='portfolio']`) → DevLabs — Portfolio (Mobile) (none transition)
+  - Element (xpath: `//div[@id='mobile-drawer']//a[@data-path='process']`) → DevLabs — Process (Mobile) (none transition)
+  - Element (xpath: `//div[@id='mobile-drawer']//a[@data-path='services']`) → DevLabs — Services (Mobile) (none transition)
+  - Element (xpath: `//div[@id='mobile-drawer']//a[@data-path='about']`) → DevLabs — About (Mobile) (none transition)
+  - Element (xpath: `//div[@id='mobile-drawer']//a[@data-path='contact']`) → DevLabs — Contact (Mobile) (none transition)
+  - Element (xpath: `//div[@id='mobile-drawer']//a[@data-path='request-a-quote']`) → DevLabs — Contact (Mobile) (push transition)
+  - Element (xpath: `//section[@id='selected-work']//a[@data-path='portfolio']`) → DevLabs — Portfolio (Mobile) (push transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='portfolio']`) → DevLabs — Portfolio (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='process']`) → DevLabs — Process (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='services']`) → DevLabs — Services (Mobile) (none transition)
+  - Element (xpath: `//nav[contains(@class, 'fixed bottom-0')]//a[@data-path='contact']`) → DevLabs — Contact (Mobile) (none transition)
+
+Make sure the screen are connected as defined in the navigation flow.

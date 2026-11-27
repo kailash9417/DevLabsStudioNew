@@ -1,0 +1,6 @@
+{
+  "name": "DevLabs Studio",
+  "description": "Independent web design and software engineering studio crafting custom websites, headless commerce, and interactive 3D platforms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

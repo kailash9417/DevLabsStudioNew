@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fcf9f8;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed": "#051e2b", "surface-variant": "#e5e2e1", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb59d", "on-tertiary": "#ffffff", "surface-container-highest": "#e5e2e1", "on-background": "#1c1b1b", "surface-tint": "#0054d6", "surface-container-high": "#ebe7e7", "surface-container-low": "#f6f3f2", "outline": "#727687", "surface-container": "#f0edec", "on-secondary-container": "#4f6575", "error-container": "#ffdad6", "background": "#fcf9f8", "on-surface-variant": "#424656", "tertiary": "#a33200", "surface-dim": "#dcd9d9", "inverse-surface": "#313030", "primary-fixed-dim": "#b3c5ff", "inverse-on-surface": "#f3f0ef", "on-tertiary-container": "#fff6f4", "primary": "#0050cb", "secondary-fixed-dim": "#b2cadb", "on-primary-fixed": "#001849", "outline-variant": "#c2c6d8", "surface-bright": "#fcf9f8", "primary-container": "#0066ff", "inverse-primary": "#b3c5ff", "on-primary-fixed-variant": "#003fa4", "tertiary-container": "#cc4204", "secondary": "#4b6170", "secondary-fixed": "#cee6f8", "on-primary": "#ffffff", "primary-fixed": "#dae1ff", "surface-container-lowest": "#ffffff", "canvas-alabaster": "#F5F5F3", "on-tertiary-fixed": "#390c00", "surface": "#fcf9f8", "on-surface": "#1c1b1b", "on-primary-container": "#f8f7ff", "on-secondary-fixed-variant": "#334958", "secondary-container": "#cbe3f5", "tertiary-fixed": "#ffdbd0", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-tertiary-fixed-variant": "#832600", "on-error": "#ffffff" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "space-lg": "1.5rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "gutter": "1.5rem", "space-sm": "0.5rem" }, fontFamily: { "label-lg": ["Inter"], "display-lg": ["Space Grotesk"], "body-lg": ["Inter"], "body-sm": ["Inter"], "display-lg-mobile": ["Space Grotesk"], "label-sm": ["Inter"], "headline-lg-mobile": ["Space Grotesk"], "headline-lg": ["Space Grotesk"], "title-md": ["Inter"], "headline-md": ["Space Grotesk"], "body-md": ["Inter"], "headline-sm": ["Space Grotesk"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "title-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "500" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen relative antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-gutter flex items-center justify-between"><a class="flex items-center gap-space-sm min-h-[44px] min-w-[44px] group" data-path="home" href="#"><div class="w-8 h-8 rounded bg-on-surface flex items-center justify-center"><span class="font-headline-sm text-headline-sm text-surface">D</span></div><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">DevLabs</span></a><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button class="min-h-[44px] px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors flex items-center gap-1.5 text-on-surface" onclick="const drawer=document.getElementById('mobile-drawer'); drawer.classList.toggle('translate-x-full');"><span class="font-label-sm text-label-sm uppercase tracking-wider">Menu +</span></button></div></div></header><div class="fixed inset-0 z-50 bg-surface flex flex-col justify-between p-margin translate-x-full transition-transform duration-300 ease-in-out" id="mobile-drawer"><div class="flex flex-col gap-space-lg"><div class="flex items-center justify-between min-h-[44px]"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Navigation</span><button class="min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')"><span class="material-symbols-outlined">close</span></button></div><nav class="flex flex-col gap-space-md"><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="home" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Home <span class="font-label-sm text-label-sm text-on-surface-variant">01</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="portfolio" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Portfolio <span class="font-label-sm text-label-sm text-on-surface-variant">02</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="process" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Process <span class="font-label-sm text-label-sm text-on-surface-variant">03</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="services" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Services <span class="font-label-sm text-label-sm text-on-surface-variant">04</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="about" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">About <span class="font-label-sm text-label-sm text-on-surface-variant">05</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="contact" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Contact <span class="font-label-sm text-label-sm text-on-surface-variant">06</span></a></nav></div><div class="flex flex-col gap-space-md pt-space-lg pb-safe"><a class="w-full min-h-[44px] bg-primary text-on-primary rounded-lg flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-opacity hover:opacity-90" data-path="request-a-quote" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Request a quote <span class="material-symbols-outlined text-[16px]">north_east</span></a><p class="font-label-sm text-label-sm text-on-surface-variant text-center">37.7749° N, 122.4194° W — Worldwide</p></div></div><main class="flex flex-col relative w-full pt-16 pb-20 bg-surface flex-grow"><div class="flex flex-col w-full">
+<!-- Top Intro Section -->
+<section class="px-gutter pt-space-md pb-space-lg flex flex-col gap-space-sm">
+<div class="inline-flex items-center gap-1.5 self-start px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Capabilities &amp; Expertise</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight mt-1">
+      Design, engineering and digital craft.
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Full-service digital execution from bespoke brand websites and headless commerce to custom 3D web experiences.
+    </p>
+<!-- Engineering SLA & Intake Metric Card -->
+<div class="mt-space-sm grid grid-cols-2 gap-space-xs p-space-sm bg-surface-container rounded-xl">
+<div class="flex flex-col p-space-sm bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Lighthouse</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">99.4</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Perf Avg on Mobile</span>
+</div>
+<div class="flex flex-col p-space-sm bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">event_available</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Availability</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">Q3 2026</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 Slots Remaining</span>
+</div>
+</div>
+</section>
+<!-- Core Disciplines List -->
+<section class="px-gutter flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Primary Offerings</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">05 Disciplines</span>
+</div>
+<!-- 01 / Web Design & Development -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm gap-space-sm transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">01 // HYPERCRAFT</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">From $2,500</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">Web Design &amp; Development</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Tailored editorial websites, marketing landing engines, and bespoke digital flagship experiences built for conversion and high typographic fidelity.
+        </p>
+</div>
+<div class="flex flex-wrap gap-1.5 my-1">
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Figma Prototypes</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Semantic HTML5</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Tailwind CSS</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">SEO Architecture</span>
+</div>
+<div class="h-32 w-full rounded-lg overflow-hidden relative mt-1 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Minimalist desktop screen displaying refined typography, wireframe grids, and modern layout design, warm studio aesthetic, crisp lines, daylight photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo8FymvCtJC2uawSvzaFw53_x4I2MFdpRsBTokgDF5ZoUV0d3-EeC4kEpHUdchzFz56j7bTGZxq17G67dbDNCxB9fqbW-ZAVGOTWh_uugNLVYID98gSFCGji9Z7QihoPJMbcYDRPMRhiP7CbhHk1Ty_jxAQ_CRnGTb5RbqgBTou4pwaiGOFg0Th9RdQYhRH-xfM0XDtHS4ccXa-aku5voAjvsdTZX2PvSFi_cghGw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-surface font-label-sm text-label-sm">Standard Delivery: 2-3 Weeks</div>
+</div>
+<a class="mt-2 w-full min-h-[44px] bg-primary text-on-primary rounded-lg flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-transform active:scale-[0.98]" data-path="request-a-quote" href="#">
+        Initiate Sprint <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</article>
+<!-- 02 / Headless Online Stores -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">02 // COMMERCE</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">From $4,000</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">Headless Online Stores</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Decoupled e-commerce architectures leveraging headless Shopify Plus or Medusa for instant page loads, global edge caching, and unrestricted brand storytelling.
+        </p>
+</div>
+<div class="flex flex-wrap gap-1.5 my-1">
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Shopify Plus Storefront API</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Medusa.js</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Edge Caching</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Multi-Currency</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+<span class="font-label-sm text-label-sm">&lt;250ms TTFB globally</span>
+</div>
+<a class="font-label-sm text-label-sm text-primary flex items-center gap-1 font-semibold" data-path="request-a-quote" href="#">
+          Configure Store <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- 03 / Interactive 3D & WebGL Experiences -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">03 // IMMERSIVE</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">From $4,500</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">Interactive 3D &amp; WebGL</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Bespoke spatial web interactions, GLSL custom shaders, and optimized 60fps canvas render loops tuned explicitly for mobile battery conservation.
+        </p>
+</div>
+<div class="flex flex-wrap gap-1.5 my-1">
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Three.js</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">GLSL Shaders</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">React Three Fiber</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Mobile 60fps Target</span>
+</div>
+<div class="h-32 w-full rounded-lg overflow-hidden relative mt-1 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Abstract dynamic 3D geometric mesh rendering with cobalt blue lighting and smooth metallic gradients, high tech digital laboratory art piece" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRz91Z85HmyRLqj9cuZCrut-avm4ghqQyGOrU9NDm53NMtC7345pTiYEvj1hd2JeHvLk7dkURAp4SKFhEx5rYhm6nGHfTM046bWbknd9gEeNpMxCiG5F9gUNgd7SH3rkMDCYGk8yC3N3zLxZwM6WLq3mesJixVO2jC1UGv716aXv92sqTiwedSV_pHdds3ynEzioIzAq9JA6VhvUXdfMJmV-PE92iQvaB2v42zK54"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/50 to-transparent"></div>
+<div class="absolute bottom-2 left-2 text-surface font-label-sm text-label-sm">Hardware-Accelerated</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Draw call optimization included</span>
+<a class="font-label-sm text-label-sm text-primary flex items-center gap-1 font-semibold" data-path="request-a-quote" href="#">
+          Explore Spec <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- 04 / Web Applications & SaaS Platforms -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">04 // SYSTEMS</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">From $6,000</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">Web Applications &amp; SaaS</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Full-stack software products built with resilient TypeScript, authentication lifecycles, complex data views, and enterprise relational structures.
+        </p>
+</div>
+<div class="flex flex-wrap gap-1.5 my-1">
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Next.js App Router</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Supabase / Postgres</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Auth0 / Stytch</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Role Management</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Type-safe schema contracts</span>
+<a class="font-label-sm text-label-sm text-primary flex items-center gap-1 font-semibold" data-path="request-a-quote" href="#">
+          Build App <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- 05 / Brand Identity & Design Systems -->
+<article class="flex flex-col bg-surface-container-lowest rounded-xl p-space-lg shadow-sm gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">05 // IDENTITY</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">From $2,000</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface">Brand Identity &amp; Design Systems</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Cohesive typographic hierarchies, color geometry tokens, comprehensive Figma libraries, and design-to-code component synchronization.
+        </p>
+</div>
+<div class="flex flex-wrap gap-1.5 my-1">
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Vector Mark Systems</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Token Hierarchies</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Figma Auto-Layout</span>
+<span class="font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface-variant">Brand Guidelines</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Production-ready asset bundle</span>
+<a class="font-label-sm text-label-sm text-primary flex items-center gap-1 font-semibold" data-path="request-a-quote" href="#">
+          Design Deck <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+</section>
+<!-- Core Engineering Standards -->
+<section class="px-gutter pt-space-xl flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Rigorous Standards</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Engineered without compromise.</h2>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Standard 1 -->
+<div class="p-space-md bg-surface-container rounded-xl flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">code</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Strict TypeScript</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Zero `any` policies. Full type inference spanning network payloads down to client presentation layers.
+          </p>
+</div>
+</div>
+<!-- Standard 2 -->
+<div class="p-space-md bg-surface-container rounded-xl flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Lighthouse &amp; Vitals</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            100% green targets across Accessibility, Best Practices, and Core Web Vitals on standard 4G mobile devices.
+          </p>
+</div>
+</div>
+<!-- Standard 3 -->
+<div class="p-space-md bg-surface-container rounded-xl flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Clean Handoff</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Extensive repository documentation, component storybooks, and frictionless deployment pipelines from day one.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Battle-Tested Tech Stack -->
+<section class="px-gutter pt-space-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Technology Index</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Production-Tested</span>
+</div>
+<div class="p-space-md bg-surface-container rounded-xl flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">React</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">Next.js 15</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">TypeScript</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">Tailwind CSS</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">Three.js</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">WebGL &amp; GLSL</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">Shopify Storefront</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">Node.js</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">PostgreSQL</span>
+<span class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm font-medium">Supabase</span>
+</div>
+</section>
+<!-- Clear Pricing & Zero Guesswork Policy Card -->
+<section class="px-gutter pt-space-xl flex flex-col">
+<div class="p-space-lg bg-secondary-container text-on-secondary-container rounded-xl flex flex-col gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Payment Terms</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm tracking-tight text-on-secondary-fixed">
+        Clear pricing, zero guesswork.
+      </h3>
+<p class="font-body-sm text-body-sm leading-relaxed">
+        We quote transparent, fixed deliverables with strictly scoped timelines. No surprise agency billables or opaque retainers.
+      </p>
+<div class="mt-2 pt-space-sm flex items-center justify-between bg-surface-container-lowest/60 p-space-sm rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-secondary-fixed font-semibold">50% Kickoff</span>
+<span class="font-label-sm text-label-sm opacity-80">Sprint Initiation</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">trending_flat</span>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-secondary-fixed font-semibold">50% Launch</span>
+<span class="font-label-sm text-label-sm opacity-80">Final Handover</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Dark Bottom CTA Card -->
+<section class="px-gutter pt-space-xl pb-space-lg flex flex-col">
+<div class="p-space-lg bg-inverse-surface text-inverse-on-surface rounded-xl flex flex-col gap-space-md shadow-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline-variant font-medium">Ready to Build</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm tracking-tight text-inverse-on-surface">
+          What are you building?
+        </h3>
+<p class="font-body-sm text-body-sm text-outline-variant leading-relaxed">
+          Share your brief or Figma specs. Receive an itemized technical proposal and realistic milestone schedule within 48 hours.
+        </p>
+</div>
+<a class="min-h-[48px] w-full bg-primary text-on-primary rounded-lg flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-transform active:scale-[0.98]" data-path="request-a-quote" href="#">
+        Request an Itemized Quote <span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+<div class="flex items-center justify-center gap-2 pt-1 text-outline-variant">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-sm text-label-sm">Typical response under 24h</span>
+</div>
+</div>
+</section>
+</div><footer class="w-full bg-surface-container-low mt-space-xl p-margin flex flex-col gap-space-lg"><div class="flex flex-col gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Newsletter</span><p class="font-body-sm text-body-sm text-on-surface-variant">Technical reflections, design engineering, and studio changelogs.</p><form class="flex items-center gap-space-xs mt-space-xs" onsubmit="event.preventDefault();"><input class="flex-grow min-h-[44px] px-space-sm bg-surface-container-lowest rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary" placeholder="engineer@domain.com" type="email"/><button class="min-h-[44px] px-space-md bg-on-surface text-surface rounded-lg font-label-sm text-label-sm transition-opacity hover:opacity-90" type="submit">Join</button></form></div><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Index</span><div class="grid grid-cols-2 gap-space-sm"><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="portfolio" href="#">Portfolio</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="process" href="#">Process</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="services" href="#">Services</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="about" href="#">About</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="contact" href="#">Contact</a><a class="font-body-sm text-body-sm text-primary flex items-center gap-0.5" data-path="request-a-quote" href="#">Quote ↗</a></div></div><div class="flex flex-col gap-space-xs pt-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Studio Coordinates</span><p class="font-body-sm text-body-sm text-on-surface">37.7749° N, 122.4194° W</p><p class="font-body-sm text-body-sm text-on-surface-variant">San Francisco / Remote globally</p></div><div class="flex flex-col gap-space-xs pt-space-sm"><p class="font-label-sm text-label-sm text-on-surface-variant">© 2026 DevLabs Studio. All rights reserved. Independent studio. Working worldwide.</p></div></footer></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.03)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-20 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-sm text-label-sm mt-1">Studio</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[20px]">layers</span><span class="font-label-sm text-label-sm mt-1">Work</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="process" href="#"><span class="material-symbols-outlined text-[20px]">account_tree</span><span class="font-label-sm text-label-sm mt-1">Process</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] transition-colors text-primary font-semibold" data-path="services" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span class="font-label-sm text-label-sm mt-1">Services</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#"><span class="material-symbols-outlined text-[20px]">mail</span><span class="font-label-sm text-label-sm mt-1">Contact</span></a></div></nav></body></html>

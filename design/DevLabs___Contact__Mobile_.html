@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fcf9f8;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-fixed": "#051e2b", "surface-variant": "#e5e2e1", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb59d", "on-tertiary": "#ffffff", "surface-container-highest": "#e5e2e1", "on-background": "#1c1b1b", "surface-tint": "#0054d6", "surface-container-high": "#ebe7e7", "surface-container-low": "#f6f3f2", "outline": "#727687", "surface-container": "#f0edec", "on-secondary-container": "#4f6575", "error-container": "#ffdad6", "background": "#fcf9f8", "on-surface-variant": "#424656", "tertiary": "#a33200", "surface-dim": "#dcd9d9", "inverse-surface": "#313030", "primary-fixed-dim": "#b3c5ff", "inverse-on-surface": "#f3f0ef", "on-tertiary-container": "#fff6f4", "primary": "#0050cb", "secondary-fixed-dim": "#b2cadb", "on-primary-fixed": "#001849", "outline-variant": "#c2c6d8", "surface-bright": "#fcf9f8", "primary-container": "#0066ff", "inverse-primary": "#b3c5ff", "on-primary-fixed-variant": "#003fa4", "tertiary-container": "#cc4204", "secondary": "#4b6170", "secondary-fixed": "#cee6f8", "on-primary": "#ffffff", "primary-fixed": "#dae1ff", "surface-container-lowest": "#ffffff", "canvas-alabaster": "#F5F5F3", "on-tertiary-fixed": "#390c00", "surface": "#fcf9f8", "on-surface": "#1c1b1b", "on-primary-container": "#f8f7ff", "on-secondary-fixed-variant": "#334958", "secondary-container": "#cbe3f5", "tertiary-fixed": "#ffdbd0", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-tertiary-fixed-variant": "#832600", "on-error": "#ffffff" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "space-lg": "1.5rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "gutter": "1.5rem", "space-sm": "0.5rem" }, fontFamily: { "label-lg": ["Inter"], "display-lg": ["Space Grotesk"], "body-lg": ["Inter"], "body-sm": ["Inter"], "display-lg-mobile": ["Space Grotesk"], "label-sm": ["Inter"], "headline-lg-mobile": ["Space Grotesk"], "headline-lg": ["Space Grotesk"], "title-md": ["Inter"], "headline-md": ["Space Grotesk"], "body-md": ["Inter"], "headline-sm": ["Space Grotesk"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "title-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "500" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen relative antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-gutter flex items-center justify-between"><a class="flex items-center gap-space-sm min-h-[44px] min-w-[44px] group" data-path="home" href="#"><div class="w-8 h-8 rounded bg-on-surface flex items-center justify-center"><span class="font-headline-sm text-headline-sm text-surface">D</span></div><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">DevLabs</span></a><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button class="min-h-[44px] px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors flex items-center gap-1.5 text-on-surface" onclick="const drawer=document.getElementById('mobile-drawer'); drawer.classList.toggle('translate-x-full');"><span class="font-label-sm text-label-sm uppercase tracking-wider">Menu +</span></button></div></div></header><div class="fixed inset-0 z-50 bg-surface flex flex-col justify-between p-margin translate-x-full transition-transform duration-300 ease-in-out" id="mobile-drawer"><div class="flex flex-col gap-space-lg"><div class="flex items-center justify-between min-h-[44px]"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Navigation</span><button class="min-h-[44px] min-w-[44px] flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')"><span class="material-symbols-outlined">close</span></button></div><nav class="flex flex-col gap-space-md"><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="home" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Home <span class="font-label-sm text-label-sm text-on-surface-variant">01</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="portfolio" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Portfolio <span class="font-label-sm text-label-sm text-on-surface-variant">02</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="process" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Process <span class="font-label-sm text-label-sm text-on-surface-variant">03</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="services" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Services <span class="font-label-sm text-label-sm text-on-surface-variant">04</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="about" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">About <span class="font-label-sm text-label-sm text-on-surface-variant">05</span></a><a class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface hover:text-primary transition-colors flex items-center justify-between py-1" data-path="contact" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Contact <span class="font-label-sm text-label-sm text-on-surface-variant">06</span></a></nav></div><div class="flex flex-col gap-space-md pt-space-lg pb-safe"><a class="w-full min-h-[44px] bg-primary text-on-primary rounded-lg flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-opacity hover:opacity-90" data-path="request-a-quote" href="#" onclick="document.getElementById('mobile-drawer').classList.add('translate-x-full')">Request a quote <span class="material-symbols-outlined text-[16px]">north_east</span></a><p class="font-label-sm text-label-sm text-on-surface-variant text-center">37.7749° N, 122.4194° W — Worldwide</p></div></div><main class="flex flex-col relative w-full pt-16 pb-20 bg-surface flex-grow"><div class="flex flex-col w-full">
+<!-- Top Header / Context Intro -->
+<section class="px-gutter pt-space-md pb-space-lg flex flex-col gap-space-sm">
+<div class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container self-start">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Start a Project / Inquiries</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight mt-1">
+      What are you building?
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Describe your project below. We review every brief thoroughly and reply by email within 24 hours to discuss scope, timeline, and next steps.
+    </p>
+<!-- Quick Touchpoint Pills -->
+<div class="flex flex-wrap gap-2 pt-2">
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface" href="mailto:alex@devlabs.studio">
+<span class="material-symbols-outlined text-[15px] text-primary">mail</span>
+<span class="font-label-sm text-label-sm">alex@devlabs.studio</span>
+</a>
+<a class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[15px] text-secondary">open_in_new</span>
+<span class="font-label-sm text-label-sm">LinkedIn</span>
+</a>
+<a class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface" href="https://x.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[15px] text-secondary">tag</span>
+<span class="font-label-sm text-label-sm">X / Twitter</span>
+</a>
+</div>
+</section>
+<!-- Intake Form Container -->
+<section class="px-gutter pb-space-lg">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Intake Specification</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Live Intake
+        </span>
+</div>
+<form class="flex flex-col gap-space-md" id="contact-form" onsubmit="event.preventDefault(); triggerSubmitState();">
+<!-- Field: Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-semibold" for="client-name">
+            Your Name or Business *
+          </label>
+<input class="w-full min-h-[46px] px-space-sm rounded bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0050cb]" id="client-name" placeholder="Elena Rostova (Acme Dynamics)" required="" type="text"/>
+</div>
+<!-- Field: Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-semibold" for="client-email">
+            Your Email Address *
+          </label>
+<input class="w-full min-h-[46px] px-space-sm rounded bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0050cb]" id="client-email" placeholder="elena@acme.io" required="" type="email"/>
+</div>
+<!-- Field: Service Needed -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-semibold" for="service-needed">
+            Service Needed *
+          </label>
+<div class="relative">
+<select class="w-full min-h-[46px] px-space-sm pr-9 rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0050cb]" id="service-needed" required="">
+<option disabled="" selected="" value="">Select an engineering engagement...</option>
+<option value="full-stack">Full-Stack Web / SaaS Application</option>
+<option value="mobile-app">Cross-Platform iOS &amp; Android System</option>
+<option value="design-system">UI/UX Systems &amp; High-Craft Prototyping</option>
+<option value="api-infra">Cloud Architecture, APIs &amp; Scale Audit</option>
+<option value="founder-sprint">Rapid MVP Launchpad (4-Week Sprint)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Field: Project Budget -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-semibold" for="project-budget">
+              Project Budget *
+            </label>
+</div>
+<div class="relative">
+<select class="w-full min-h-[46px] px-space-sm pr-9 rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0050cb]" id="project-budget" required="">
+<option disabled="" selected="" value="">Select an estimated capital range...</option>
+<option value="2.5k-5k">$2,500 – $5,000 (Sprint &amp; Scoping Audit)</option>
+<option value="5k-15k">$5,000 – $15,000 (Production Feature/V1 Beta)</option>
+<option value="15k-30k">$15,000 – $30,000 (Full-Cycle Product Delivery)</option>
+<option value="30k+">$30,000+ (Multi-Platform Ecosystem)</option>
+<option value="retainer">Monthly Dedicated Engineering Squad</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Note: Projects typically start at USD 2,500.</span>
+</div>
+<!-- Field: Brief Textarea -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider font-semibold" for="project-details">
+              What would you like us to build? *
+            </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="char-counter">0 / 1500</span>
+</div>
+<textarea class="w-full p-space-sm rounded bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm resize-none focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0050cb]" id="project-details" maxlength="1500" oninput="document.getElementById('char-counter').textContent = `${this.value.length} / 1500`" placeholder="Tell us about the user problem, target audience, preferred stack (if any), and desired delivery milestones..." required="" rows="4"></textarea>
+</div>
+<!-- Action / Button -->
+<button class="w-full min-h-[48px] mt-1 bg-on-surface text-surface rounded-full flex items-center justify-center gap-space-xs font-label-lg text-label-lg shadow-sm active:scale-[0.99] transition-transform hover:opacity-95" id="submit-btn" type="submit">
+<span>Request my quote</span>
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</button>
+<!-- Feedback Alert Placeholder (Controlled via JS) -->
+<div class="hidden rounded-lg p-space-sm bg-secondary-container text-on-secondary-container flex items-center gap-space-xs" id="confirmation-banner">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<p class="font-body-sm text-body-sm">Brief submitted! Alex or a studio lead will reach out to your inbox within 24 hours.</p>
+</div>
+</form>
+</div>
+</section>
+<!-- Founder Direct Collaboration Highlight -->
+<section class="px-gutter pb-space-lg">
+<div class="bg-surface-container rounded-xl p-space-md flex items-start gap-space-md shadow-sm">
+<div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Monochrome portrait photograph of a focused senior software engineer and creative director with glasses, crisp warm studio light, clean minimal aesthetic, modern tech entrepreneur look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAOEFd9kWIyrhF7OAxu810iOri8xutMfchdvk7N5tpoiDcrRAV9Me1Qt6WxBWf1q5ONLknA0GirIT2Ha-Xecx9uWGblRWnROJSNm-OhI8HYOnv_EquYHVJKVsTjMqTXS_9WgKniAAqJrtE-yH6aFOHSleWFpjltpXRl8PqhYTryvbjmXtD5wXslkl183WsBhRySVsMlgCnk9luaMvgF-kR3EUKIXzXacf-gDgmtwE"/>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md text-on-surface">Founder-Led Delivery</span>
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Zero account managers or middlemen. You partner directly with Alex and senior staff engineers on code reviews, daily async syncs, and production deployments.
+        </p>
+</div>
+</div>
+</section>
+<!-- Studio Commitments Triad -->
+<section class="px-gutter pb-space-lg flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Our Guarantees</span>
+<div class="grid grid-cols-1 gap-space-xs">
+<!-- Commitment 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex items-start gap-space-sm shadow-sm">
+<div class="w-9 h-9 rounded bg-primary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Sub-24hr Turnaround</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Initial feasibility review, technical architectural assessment, and ballpark quotes delivered swiftly.
+          </p>
+</div>
+</div>
+<!-- Commitment 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex items-start gap-space-sm shadow-sm">
+<div class="w-9 h-9 rounded bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">Flexible Pricing Structures</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Fixed scope milestone pricing for defined sprints, or dedicated weekly retainers for ongoing iteration.
+          </p>
+</div>
+</div>
+<!-- Commitment 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex items-start gap-space-sm shadow-sm">
+<div class="w-9 h-9 rounded bg-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[20px]">shield_locked</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">100% IP &amp; Strict NDA</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            All code repository commits and design artefacts belong to your company from day zero. Signed NDAs prior to deep dives.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Registered Entity & Capacity Card -->
+<section class="px-gutter pb-space-lg">
+<div class="bg-surface-container-high rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface text-[18px]">business</span>
+<span class="font-title-md text-title-md text-on-surface">DevLabs Studio LLC</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm font-semibold">
+          US Entity
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Registered in Dover, Delaware. Operating globally under standard Delaware corporate governing law with worldwide remote capabilities.
+      </p>
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Currently accepting Q2 / Q3 partnerships</span>
+</div>
+</div>
+</section>
+<!-- Interactive FAQ Accordion -->
+<section class="px-gutter pb-space-xl flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Frequently Asked</span>
+<div class="flex flex-col gap-2">
+<!-- FAQ Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full p-space-md flex items-center justify-between text-left focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-title-md text-title-md text-on-surface pr-2">How fast do we begin after brief approval?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm">
+          Once we align on the scope and finalize the first sprint deposit, we typically establish GitHub repos and Figma sandboxes within 3 to 5 business days.
+        </div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full p-space-md flex items-center justify-between text-left focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-title-md text-title-md text-on-surface pr-2">Can we sign a mutual NDA first?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm">
+          Absolutely. You can request our standard DevLabs one-page mutual NDA or upload your legal team's template directly via email reply. We guarantee total confidentiality.
+        </div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<button class="w-full p-space-md flex items-center justify-between text-left focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-title-md text-title-md text-on-surface pr-2">Do you handle tight launch deadlines?</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md pt-0 text-on-surface-variant font-body-sm text-body-sm">
+          Yes. If you have an impending investor demo, product hunt sprint, or conference deadline, we offer expedited 2-to-4 week hyper-focus engineering allocations.
+        </div>
+</div>
+</div>
+</section>
+<!-- Client-side Interactive Logic -->
+<script>
+    function toggleFaq(btn) {
+      const container = btn.parentElement;
+      const content = container.querySelector('.faq-content');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isClosed = content.classList.contains('hidden');
+
+      // Close all first for clean single-view accordion
+      document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.material-symbols-outlined').forEach(ic => {
+        if (ic.textContent === 'expand_more' || ic.textContent === 'expand_less') {
+          ic.classList.remove('rotate-180');
+        }
+      });
+
+      if (isClosed) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    function triggerSubmitState() {
+      const submitBtn = document.getElementById('submit-btn');
+      const banner = document.getElementById('confirmation-banner');
+      
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75');
+      submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span><span>Encrypting Brief...</span>';
+
+      setTimeout(() => {
+        submitBtn.innerHTML = '<span>Request Dispatched</span><span class="material-symbols-outlined text-[18px]">done_all</span>';
+        banner.classList.remove('hidden');
+        document.getElementById('contact-form').reset();
+        document.getElementById('char-counter').textContent = '0 / 1500';
+      }, 700);
+    }
+  </script>
+</div><footer class="w-full bg-surface-container-low mt-space-xl p-margin flex flex-col gap-space-lg"><div class="flex flex-col gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Newsletter</span><p class="font-body-sm text-body-sm text-on-surface-variant">Technical reflections, design engineering, and studio changelogs.</p><form class="flex items-center gap-space-xs mt-space-xs" onsubmit="event.preventDefault();"><input class="flex-grow min-h-[44px] px-space-sm bg-surface-container-lowest rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary" placeholder="engineer@domain.com" type="email"/><button class="min-h-[44px] px-space-md bg-on-surface text-surface rounded-lg font-label-sm text-label-sm transition-opacity hover:opacity-90" type="submit">Join</button></form></div><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Index</span><div class="grid grid-cols-2 gap-space-sm"><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="portfolio" href="#">Portfolio</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="process" href="#">Process</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="services" href="#">Services</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="about" href="#">About</a><a class="font-body-sm text-body-sm text-on-surface hover:text-primary transition-colors" data-path="contact" href="#">Contact</a><a class="font-body-sm text-body-sm text-primary flex items-center gap-0.5" data-path="request-a-quote" href="#">Quote ↗</a></div></div><div class="flex flex-col gap-space-xs pt-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Studio Coordinates</span><p class="font-body-sm text-body-sm text-on-surface">37.7749° N, 122.4194° W</p><p class="font-body-sm text-body-sm text-on-surface-variant">San Francisco / Remote globally</p></div><div class="flex flex-col gap-space-xs pt-space-sm"><p class="font-label-sm text-label-sm text-on-surface-variant">© 2026 DevLabs Studio. All rights reserved. Independent studio. Working worldwide.</p></div></footer></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.03)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-20 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-sm text-label-sm mt-1">Studio</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="portfolio" href="#"><span class="material-symbols-outlined text-[20px]">layers</span><span class="font-label-sm text-label-sm mt-1">Work</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="process" href="#"><span class="material-symbols-outlined text-[20px]">account_tree</span><span class="font-label-sm text-label-sm mt-1">Process</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span class="font-label-sm text-label-sm mt-1">Services</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] transition-colors text-primary font-semibold" data-path="contact" href="#"><span class="material-symbols-outlined text-[20px]">mail</span><span class="font-label-sm text-label-sm mt-1">Contact</span></a></div></nav></body></html>
