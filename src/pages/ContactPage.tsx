@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Building2,
+  CalendarCheck,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -21,6 +22,8 @@ interface ContactPageProps {
   initialService?: string;
   initialBriefPrefix?: string;
 }
+
+type ContactField = 'name' | 'email' | 'service' | 'budget' | 'brief' | '';
 
 const SERVICE_OPTIONS = [
   { value: 'business-website', label: 'Business website' },
@@ -48,6 +51,7 @@ export function ContactPage({
   const [budget, setBudget] = useState('');
   const [brief, setBrief] = useState(initialBriefPrefix);
   const [errorMsg, setErrorMsg] = useState('');
+  const [invalidField, setInvalidField] = useState<ContactField>('');
   const [submitting, setSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<{
     name: string;
@@ -59,12 +63,8 @@ export function ContactPage({
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    if (initialService) {
-      setService(initialService);
-    }
-    if (initialBriefPrefix) {
-      setBrief(initialBriefPrefix);
-    }
+    setService(initialService);
+    setBrief(initialBriefPrefix);
   }, [initialService, initialBriefPrefix]);
 
   const handleCopyEmail = () => {
@@ -73,29 +73,44 @@ export function ContactPage({
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
+  const clearFieldError = (field: ContactField) => {
+    if (invalidField === field) {
+      setInvalidField('');
+      setErrorMsg('');
+    }
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
+      setInvalidField('name');
       setErrorMsg('Please enter your name or business.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setInvalidField('email');
       setErrorMsg('Please enter a valid email address.');
       return;
     }
     if (!service) {
+      setInvalidField('service');
       setErrorMsg('Please select the primary service needed.');
       return;
     }
     if (!budget) {
+      setInvalidField('budget');
       setErrorMsg('Please choose an estimated project budget range.');
       return;
     }
     if (!brief.trim()) {
-      setErrorMsg('Please share a brief overview of what you would like us to build.');
+      setInvalidField('brief');
+      setErrorMsg(
+        'Please share a brief overview of what you would like us to build.',
+      );
       return;
     }
 
+    setInvalidField('');
     setErrorMsg('');
     setSubmitting(true);
 
@@ -122,6 +137,7 @@ export function ContactPage({
     setService('');
     setBudget('');
     setBrief('');
+    setInvalidField('');
     setErrorMsg('');
   };
 
@@ -130,7 +146,7 @@ export function ContactPage({
       <section className="w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-16">
         {/* Top Editorial Header & Direct Contacts */}
         <div className="max-w-4xl space-y-5">
-          <p className="text-xs uppercase tracking-widest font-semibold text-[#0050cb]">
+          <p className="text-xs tracking-wider font-semibold text-[#0050cb]">
             Start a Project · Inquiries
           </p>
           <h1
@@ -148,7 +164,7 @@ export function ContactPage({
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] hover:border-[#1c1b1b] transition-colors text-xs sm:text-sm font-semibold text-[#1c1b1b] cursor-pointer"
+              className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] hover:border-[#1c1b1b] transition-colors text-xs sm:text-sm font-semibold text-[#1c1b1b] cursor-pointer whitespace-nowrap"
             >
               {copiedEmail ? (
                 <>
@@ -159,7 +175,7 @@ export function ContactPage({
                 <>
                   <Mail className="w-4 h-4 text-[#0050cb]" />
                   <span>alex@devlabs.studio</span>
-                  <Copy className="w-3.5 h-3.5 text-[#727687]" />
+                  <Copy className="w-3.5 h-3.5 text-[#595d6d]" />
                 </>
               )}
             </button>
@@ -167,19 +183,19 @@ export function ContactPage({
               href="https://linkedin.com"
               rel="noopener noreferrer"
               target="_blank"
-              className="min-h-[42px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] hover:border-[#1c1b1b] transition-colors text-xs sm:text-sm font-semibold text-[#1c1b1b]"
+              className="min-h-[42px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] hover:border-[#1c1b1b] transition-colors text-xs sm:text-sm font-semibold text-[#1c1b1b] whitespace-nowrap"
             >
               <span>LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#727687]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#595d6d]" />
             </a>
             <a
               href="https://x.com"
               rel="noopener noreferrer"
               target="_blank"
-              className="min-h-[42px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] hover:border-[#1c1b1b] transition-colors text-xs sm:text-sm font-semibold text-[#1c1b1b]"
+              className="min-h-[42px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] hover:border-[#1c1b1b] transition-colors text-xs sm:text-sm font-semibold text-[#1c1b1b] whitespace-nowrap"
             >
               <span>X / Twitter</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#727687]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#595d6d]" />
             </a>
           </div>
         </div>
@@ -189,7 +205,7 @@ export function ContactPage({
           {/* Primary Inquiry Form Panel */}
           <Reveal className="lg:col-span-8 bg-white border border-[#e5e2e1] p-6 sm:p-8 lg:p-12 rounded-2xl shadow-xs">
             {submittedRecord ? (
-              <div className="space-y-6 py-4">
+              <div role="status" className="space-y-6 py-4">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-full bg-[#cbe3f5] flex items-center justify-center text-[#0050cb] shrink-0">
                     <CheckCircle2 className="w-6 h-6" />
@@ -210,7 +226,7 @@ export function ContactPage({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-xl bg-[#f6f3f2] border border-[#e5e2e1] text-sm">
                   <div>
-                    <span className="text-xs uppercase tracking-wider text-[#727687] block">
+                    <span className="text-xs text-[#595d6d] block">
                       Selected Scope
                     </span>
                     <span className="font-semibold text-[#1c1b1b]">
@@ -218,7 +234,7 @@ export function ContactPage({
                     </span>
                   </div>
                   <div>
-                    <span className="text-xs uppercase tracking-wider text-[#727687] block">
+                    <span className="text-xs text-[#595d6d] block">
                       Target Budget
                     </span>
                     <span className="font-semibold text-[#1c1b1b] tabular-nums">
@@ -242,38 +258,56 @@ export function ContactPage({
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs uppercase tracking-wider text-[#424656] font-semibold"
+                      className="block text-xs tracking-wide text-[#424656] font-semibold"
                     >
-                      Your name or business <span className="text-[#0050cb]">*</span>
+                      Your name or business{' '}
+                      <span className="text-[#0050cb]">*</span>
                     </label>
                     <input
                       id="contact-name"
                       name="name"
                       type="text"
                       required
+                      aria-invalid={invalidField === 'name'}
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        clearFieldError('name');
+                      }}
                       placeholder="e.g. Acme Corp or Sarah Connor"
-                      className="w-full min-h-[48px] bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] placeholder:text-[#727687] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb]"
+                      className={`w-full min-h-[48px] bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 rounded-xl border text-sm text-[#1c1b1b] placeholder:text-[#595d6d] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] ${
+                        invalidField === 'name'
+                          ? 'border-[#ba1a1a]'
+                          : 'border-[#e5e2e1]'
+                      }`}
                     />
                   </div>
 
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs uppercase tracking-wider text-[#424656] font-semibold"
+                      className="block text-xs tracking-wide text-[#424656] font-semibold"
                     >
-                      Your email address <span className="text-[#0050cb]">*</span>
+                      Your email address{' '}
+                      <span className="text-[#0050cb]">*</span>
                     </label>
                     <input
                       id="contact-email"
                       name="email"
                       type="email"
                       required
+                      aria-invalid={invalidField === 'email'}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearFieldError('email');
+                      }}
                       placeholder="you@example.com"
-                      className="w-full min-h-[48px] bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] placeholder:text-[#727687] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb]"
+                      className={`w-full min-h-[48px] bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 rounded-xl border text-sm text-[#1c1b1b] placeholder:text-[#595d6d] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] ${
+                        invalidField === 'email'
+                          ? 'border-[#ba1a1a]'
+                          : 'border-[#e5e2e1]'
+                      }`}
                     />
                   </div>
                 </div>
@@ -283,7 +317,7 @@ export function ContactPage({
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-service"
-                      className="block text-xs uppercase tracking-wider text-[#424656] font-semibold"
+                      className="block text-xs tracking-wide text-[#424656] font-semibold"
                     >
                       Service needed <span className="text-[#0050cb]">*</span>
                     </label>
@@ -292,9 +326,17 @@ export function ContactPage({
                         id="contact-service"
                         name="service"
                         required
+                        aria-invalid={invalidField === 'service'}
                         value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        className="w-full min-h-[48px] appearance-none bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 pr-10 rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] cursor-pointer"
+                        onChange={(e) => {
+                          setService(e.target.value);
+                          clearFieldError('service');
+                        }}
+                        className={`w-full min-h-[48px] appearance-none bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 pr-10 rounded-xl border text-sm text-[#1c1b1b] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] cursor-pointer ${
+                          invalidField === 'service'
+                            ? 'border-[#ba1a1a]'
+                            : 'border-[#e5e2e1]'
+                        }`}
                       >
                         <option value="" disabled>
                           Select a service...
@@ -305,14 +347,14 @@ export function ContactPage({
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="w-4 h-4 text-[#727687] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <ChevronDown className="w-4 h-4 text-[#595d6d] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
                   </div>
 
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-budget"
-                      className="block text-xs uppercase tracking-wider text-[#424656] font-semibold"
+                      className="block text-xs tracking-wide text-[#424656] font-semibold"
                     >
                       Project Budget <span className="text-[#0050cb]">*</span>
                     </label>
@@ -323,9 +365,17 @@ export function ContactPage({
                         id="contact-budget"
                         name="budget"
                         required
+                        aria-invalid={invalidField === 'budget'}
                         value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
-                        className="w-full min-h-[48px] appearance-none bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 pr-10 rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] cursor-pointer"
+                        onChange={(e) => {
+                          setBudget(e.target.value);
+                          clearFieldError('budget');
+                        }}
+                        className={`w-full min-h-[48px] appearance-none bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white px-4 py-3 pr-10 rounded-xl border text-sm text-[#1c1b1b] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] cursor-pointer ${
+                          invalidField === 'budget'
+                            ? 'border-[#ba1a1a]'
+                            : 'border-[#e5e2e1]'
+                        }`}
                       >
                         <option value="" disabled>
                           Choose a range
@@ -336,7 +386,7 @@ export function ContactPage({
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="w-4 h-4 text-[#727687] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <ChevronDown className="w-4 h-4 text-[#595d6d] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
 
                     {/* Mobile Touch-Friendly Radio Pills */}
@@ -353,11 +403,16 @@ export function ContactPage({
                             type="button"
                             role="radio"
                             aria-checked={selected}
-                            onClick={() => setBudget(opt.value)}
-                            className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border transition-colors tabular-nums ${
+                            onClick={() => {
+                              setBudget(opt.value);
+                              clearFieldError('budget');
+                            }}
+                            className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border transition-colors tabular-nums cursor-pointer ${
                               selected
                                 ? 'bg-[#18181b] text-white border-[#18181b]'
-                                : 'bg-[#f6f3f2] text-[#1c1b1b] border-[#e5e2e1]'
+                                : invalidField === 'budget'
+                                  ? 'bg-[#f6f3f2] text-[#1c1b1b] border-[#ba1a1a]'
+                                  : 'bg-[#f6f3f2] text-[#1c1b1b] border-[#e5e2e1]'
                             }`}
                           >
                             {opt.label}
@@ -378,12 +433,12 @@ export function ContactPage({
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor="contact-brief"
-                      className="block text-xs uppercase tracking-wider text-[#424656] font-semibold"
+                      className="block text-xs tracking-wide text-[#424656] font-semibold"
                     >
                       What would you like us to build?{' '}
                       <span className="text-[#0050cb]">*</span>
                     </label>
-                    <span className="font-mono text-xs text-[#727687] tabular-nums">
+                    <span className="font-mono text-xs text-[#595d6d] tabular-nums">
                       {brief.length} / 1500
                     </span>
                   </div>
@@ -393,15 +448,26 @@ export function ContactPage({
                     maxLength={1500}
                     required
                     rows={6}
+                    aria-invalid={invalidField === 'brief'}
                     value={brief}
-                    onChange={(e) => setBrief(e.target.value)}
+                    onChange={(e) => {
+                      setBrief(e.target.value);
+                      clearFieldError('brief');
+                    }}
                     placeholder="Tell us about your business, the goals of the project, any specific deadlines, and include links to design references or your current site if you have them."
-                    className="w-full bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white p-4 rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] placeholder:text-[#727687] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] resize-y leading-relaxed"
+                    className={`w-full bg-[#f6f3f2] hover:bg-[#f0edec] focus:bg-white p-4 rounded-xl border text-sm text-[#1c1b1b] placeholder:text-[#595d6d] transition-colors outline-none focus:ring-2 focus:ring-[#0050cb] resize-y leading-relaxed ${
+                      invalidField === 'brief'
+                        ? 'border-[#ba1a1a]'
+                        : 'border-[#e5e2e1]'
+                    }`}
                   />
                 </div>
 
                 {errorMsg && (
-                  <p className="text-xs font-medium text-[#ba1a1a]">
+                  <p
+                    role="alert"
+                    className="text-xs font-medium text-[#ba1a1a]"
+                  >
                     {errorMsg}
                   </p>
                 )}
@@ -486,19 +552,21 @@ export function ContactPage({
             <div className="bg-white border border-[#e5e2e1] p-6 lg:p-7 rounded-2xl space-y-3">
               <div className="flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-[#0050cb]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#1c1b1b]">
+                <span className="text-xs font-semibold text-[#1c1b1b]">
                   Registered Entity
                 </span>
               </div>
               <div className="text-sm text-[#424656] space-y-0.5">
-                <p className="font-semibold text-[#1c1b1b]">DevLabs Studio LLC</p>
+                <p className="font-semibold text-[#1c1b1b]">
+                  DevLabs Studio LLC
+                </p>
                 <p>Registered in Delaware, USA</p>
                 <p>8 The Green, Ste B</p>
                 <p>Dover, DE 19901, USA</p>
               </div>
-              <div className="pt-2 flex items-center gap-2 text-xs font-semibold text-[#1c1b1b]">
-                <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                <span>Currently accepting Q2/Q3 partnerships</span>
+              <div className="pt-2 border-t border-[#f0edec] flex items-center gap-2 text-xs font-semibold text-[#0050cb]">
+                <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
+                <span>Accepting Q2 / Q3 2026 partnerships</span>
               </div>
             </div>
 
@@ -508,7 +576,7 @@ export function ContactPage({
                 <div className="font-display text-4xl font-bold leading-none tabular-nums">
                   100%
                 </div>
-                <div className="text-xs uppercase tracking-wider opacity-90 mt-2 font-medium">
+                <div className="text-xs tracking-wide opacity-95 mt-2 font-medium">
                   Founder Direct Collaboration
                 </div>
               </div>

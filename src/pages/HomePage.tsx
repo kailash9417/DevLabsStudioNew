@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Check,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Eye,
   Mail,
@@ -19,6 +20,8 @@ interface HomePageProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
+type HomeFormField = 'name' | 'email' | 'description' | '';
+
 export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -26,6 +29,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
   const [budget, setBudget] = useState('');
   const [description, setDescription] = useState('');
   const [formError, setFormError] = useState('');
+  const [invalidField, setInvalidField] = useState<HomeFormField>('');
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -39,20 +43,30 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
+  const handleScrollToWork = () => {
+    document
+      .getElementById('selected-work')
+      ?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const handleHomeFormSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
+      setInvalidField('name');
       setFormError('Please enter your name or business.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setInvalidField('email');
       setFormError('Please enter a valid email address.');
       return;
     }
     if (!description.trim()) {
+      setInvalidField('description');
       setFormError('Please share a brief description of your project.');
       return;
     }
+    setInvalidField('');
     setFormError('');
     setSubmitted(true);
   };
@@ -70,7 +84,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
               </p>
 
               <h1
-                className="font-display text-4xl sm:text-6xl lg:text-[4.75rem] leading-[1.04] font-bold text-[#1c1b1b] tracking-tight mb-6 max-w-2xl"
+                className="font-display text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.04] font-bold text-[#1c1b1b] tracking-tight mb-6 max-w-2xl"
                 style={{ textWrap: 'balance' }}
               >
                 Web design and development.
@@ -85,18 +99,19 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#18181b] text-white text-sm md:text-base font-semibold hover:bg-[#313030] transition-all shadow-sm active:scale-[0.98] cursor-pointer"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#18181b] text-white text-sm md:text-base font-semibold hover:bg-[#313030] transition-all shadow-sm active:scale-[0.98] cursor-pointer whitespace-nowrap"
                 >
                   <span>Request a quote</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
-                <a
-                  href="#selected-work"
-                  className="min-h-[44px] inline-flex items-center gap-2 text-sm md:text-base font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b]/30 hover:border-[#0050cb] pb-1 transition-all"
+                <button
+                  type="button"
+                  onClick={handleScrollToWork}
+                  className="min-h-[44px] inline-flex items-center gap-2 text-sm md:text-base font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b]/30 hover:border-[#0050cb] pb-1 transition-all cursor-pointer whitespace-nowrap"
                 >
                   <span>Explore the work</span>
                   <ArrowDown className="w-4 h-4" />
-                </a>
+                </button>
               </div>
             </div>
 
@@ -109,15 +124,8 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     src={HERO_ARTWORK_IMAGE}
                     alt="Iridescent 3D holographic origami hummingbird sculpture suspended in an alabaster studio"
                     fallbackLabel="DevLabs Studio"
+                    priority
                   />
-                  <div className="lg:hidden absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-lg bg-[#fcf9f8]/90 backdrop-blur-md text-xs">
-                    <span className="font-medium text-[#1c1b1b]">
-                      Q3 Available Slots: 02
-                    </span>
-                    <span className="font-mono text-[#424656]">
-                      SF · NYC · LON
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -125,45 +133,69 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
 
           {/* Studio Metrics Row (below split) */}
           <div className="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <Reveal delay={0} className="p-5 rounded-xl bg-white border border-[#e5e2e1]">
-              <div className="text-xs font-medium uppercase tracking-wider text-[#727687]">
+            <Reveal
+              delay={0}
+              className="p-5 rounded-xl bg-white border border-[#e5e2e1]"
+            >
+              <div className="text-xs font-medium tracking-wide text-[#595d6d]">
                 Performance Avg
               </div>
               <div className="font-display text-2xl sm:text-3xl font-bold text-[#1c1b1b] mt-1 tabular-nums">
-                99.4 <span className="text-sm font-medium text-[#0050cb]">Lighthouse</span>
+                99.4{' '}
+                <span className="text-sm font-medium text-[#0050cb]">
+                  Lighthouse
+                </span>
               </div>
               <div className="text-xs text-[#424656] mt-1">
                 Zero-bloat engineering
               </div>
             </Reveal>
-            <Reveal delay={80} className="p-5 rounded-xl bg-white border border-[#e5e2e1]">
-              <div className="text-xs font-medium uppercase tracking-wider text-[#727687]">
+            <Reveal
+              delay={80}
+              className="p-5 rounded-xl bg-white border border-[#e5e2e1]"
+            >
+              <div className="text-xs font-medium tracking-wide text-[#595d6d]">
                 Global Reach
               </div>
               <div className="font-display text-2xl sm:text-3xl font-bold text-[#1c1b1b] mt-1 tabular-nums">
-                14 <span className="text-sm font-medium text-[#0050cb]">Countries</span>
+                14{' '}
+                <span className="text-sm font-medium text-[#0050cb]">
+                  Countries
+                </span>
               </div>
               <div className="text-xs text-[#424656] mt-1">
                 High-velocity startups &amp; brands
               </div>
             </Reveal>
-            <Reveal delay={160} className="p-5 rounded-xl bg-white border border-[#e5e2e1]">
-              <div className="text-xs font-medium uppercase tracking-wider text-[#727687]">
+            <Reveal
+              delay={160}
+              className="p-5 rounded-xl bg-white border border-[#e5e2e1]"
+            >
+              <div className="text-xs font-medium tracking-wide text-[#595d6d]">
                 Products Shipped
               </div>
               <div className="font-display text-2xl sm:text-3xl font-bold text-[#1c1b1b] mt-1 tabular-nums">
-                40+ <span className="text-sm font-medium text-[#0050cb]">Launches</span>
+                40+{' '}
+                <span className="text-sm font-medium text-[#0050cb]">
+                  Launches
+                </span>
               </div>
               <div className="text-xs text-[#424656] mt-1">
                 Since founding in 2021
               </div>
             </Reveal>
-            <Reveal delay={240} className="p-5 rounded-xl bg-white border border-[#e5e2e1]">
-              <div className="text-xs font-medium uppercase tracking-wider text-[#727687]">
+            <Reveal
+              delay={240}
+              className="p-5 rounded-xl bg-white border border-[#e5e2e1]"
+            >
+              <div className="text-xs font-medium tracking-wide text-[#595d6d]">
                 Execution Model
               </div>
               <div className="font-display text-2xl sm:text-3xl font-bold text-[#1c1b1b] mt-1 tabular-nums">
-                100% <span className="text-sm font-medium text-[#0050cb]">In-House</span>
+                100%{' '}
+                <span className="text-sm font-medium text-[#0050cb]">
+                  In-House
+                </span>
               </div>
               <div className="text-xs text-[#424656] mt-1">
                 Direct partner collaboration
@@ -176,14 +208,14 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
       {/* Selected Work Section */}
       <section
         id="selected-work"
-        className="py-16 md:py-28 border-t border-[#e5e2e1]"
+        className="py-16 md:py-28 border-t border-[#e5e2e1] scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
           {/* Header Row */}
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 md:mb-16">
             <div>
-              <span className="text-xs font-semibold tracking-wider uppercase text-[#0050cb] mb-2 block">
-                Selected work
+              <span className="text-xs font-semibold tracking-wider text-[#0050cb] mb-2 block">
+                Selected Work
               </span>
               <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[#1c1b1b]">
                 Selected websites.
@@ -195,82 +227,89 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                 onClick={() => onNavigate('portfolio')}
                 className="min-h-[44px] inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#c2c6d8] hover:border-[#1c1b1b] bg-white text-xs sm:text-sm font-medium text-[#1c1b1b] transition-all group cursor-pointer whitespace-nowrap"
               >
-                <Eye className="w-4 h-4 text-[#727687] group-hover:text-[#1c1b1b] transition-colors" />
+                <Eye className="w-4 h-4 text-[#595d6d] group-hover:text-[#1c1b1b] transition-colors" />
                 <span>View full portfolio</span>
               </button>
             </div>
           </Reveal>
 
-          <div className="space-y-10 md:space-y-16">
+          <div className="space-y-10 md:space-y-14">
             {/* Project 01: CIEL Featured Horizontal Card */}
             <Reveal
               as="article"
               variant="scale"
-              className="group bg-white rounded-2xl border border-[#e5e2e1] overflow-hidden transition-all duration-300 hover:shadow-lg"
+              className="group bg-white rounded-2xl border border-[#e5e2e1] overflow-hidden hover:shadow-lg"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                {/* Left Lookbook Panel */}
-                <div className="lg:col-span-4 bg-[#18181b] relative min-h-[200px] lg:min-h-full overflow-hidden flex items-center justify-center p-8">
-                  <div className="absolute inset-0 opacity-30 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]" />
-                  <div className="relative z-10 text-center">
-                    <span className="text-xs uppercase tracking-widest text-[#b3c5ff] font-mono block mb-2">
-                      Lookbook 2026
-                    </span>
-                    <div className="text-2xl font-light text-white tracking-widest uppercase">
-                      Atelier CIEL
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Mockup Viewport */}
-                <div className="lg:col-span-8 bg-[#ece9e6] p-5 sm:p-8 md:p-12 flex items-center justify-center relative">
-                  <div className="w-full bg-white rounded-xl shadow-md overflow-hidden border border-black/5 transition-transform duration-500 group-hover:scale-[1.01]">
-                    {/* Browser Chrome */}
-                    <div className="px-4 py-2.5 bg-[#f8f8f8] border-b border-[#e5e2e1] flex items-center justify-between text-xs text-[#727687]">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#dcd9d9]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#dcd9d9]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#dcd9d9]" />
-                      </div>
-                      <span className="font-mono text-[11px] text-[#424656]">
-                        ciel-studios.com
+              <button
+                type="button"
+                onClick={() => onSelectProject(cielProject)}
+                aria-label={`Open ${cielProject.title} case study`}
+                className="w-full text-left block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0050cb]"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                  {/* Left Lookbook Panel */}
+                  <div className="lg:col-span-4 bg-[#18181b] relative min-h-[190px] lg:min-h-full overflow-hidden flex items-center justify-center p-8">
+                    <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]" />
+                    <div className="relative z-10 text-center">
+                      <span className="text-xs tracking-widest text-[#b3c5ff] font-mono block mb-2">
+                        Lookbook 2026
                       </span>
-                      <div className="w-8" />
+                      <div className="text-2xl font-light text-white tracking-widest uppercase">
+                        Atelier CIEL
+                      </div>
                     </div>
+                  </div>
 
-                    {/* Mockup Content */}
-                    <div className="p-6 md:p-10 bg-[#f6f3f2] flex flex-col md:flex-row items-center justify-between gap-6 min-h-[280px]">
-                      <div className="space-y-3 max-w-xs">
-                        <span className="text-[11px] tracking-wider uppercase font-semibold text-[#727687]">
-                          Autumn / Winter Edition
+                  {/* Right Mockup Viewport */}
+                  <div className="lg:col-span-8 bg-[#ece9e6] p-5 sm:p-8 md:p-10 flex items-center justify-center relative">
+                    <div className="w-full bg-white rounded-xl shadow-md overflow-hidden border border-black/5 transition-transform duration-500 group-hover:scale-[1.01]">
+                      {/* Browser Chrome */}
+                      <div className="px-4 py-2.5 bg-[#f8f8f8] border-b border-[#e5e2e1] flex items-center justify-between text-xs text-[#595d6d]">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#dcd9d9]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#dcd9d9]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#dcd9d9]" />
+                        </div>
+                        <span className="font-mono text-[11px] text-[#424656]">
+                          ciel-studios.com
                         </span>
-                        <h4 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#1c1b1b] leading-snug">
-                          The Modular Trench &amp; Harrington Series
-                        </h4>
-                        <p className="text-xs text-[#424656] leading-relaxed">
-                          Custom 3D rotatable wardrobe browser built with WebGL &amp; headless Shopify integration.
-                        </p>
+                        <div className="w-8" />
                       </div>
 
-                      <div className="bg-white p-4 rounded-xl shadow-sm border border-[#e5e2e1] flex flex-col items-center w-full max-w-[220px]">
-                        <div className="w-full aspect-[4/3] rounded-lg overflow-hidden mb-3 bg-[#ebe7e7]">
-                          <ResilientImage
-                            src={cielProject.image}
-                            alt={cielProject.imageAlt}
-                            fallbackLabel="CIEL Outerwear"
-                          />
+                      {/* Mockup Content */}
+                      <div className="p-6 md:p-8 bg-[#f6f3f2] flex flex-col md:flex-row items-center justify-between gap-6 min-h-[260px]">
+                        <div className="space-y-3 max-w-xs">
+                          <span className="text-[11px] tracking-wider font-semibold text-[#595d6d]">
+                            Autumn / Winter Edition
+                          </span>
+                          <h4 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#1c1b1b] leading-snug">
+                            The Modular Trench &amp; Harrington Series
+                          </h4>
+                          <p className="text-xs text-[#424656] leading-relaxed">
+                            Custom 3D rotatable wardrobe browser built with WebGL &amp; headless Shopify integration.
+                          </p>
                         </div>
-                        <span className="text-xs font-semibold text-[#1c1b1b]">
-                          Modular Wool Trench
-                        </span>
-                        <span className="text-[11px] text-[#727687] font-mono tabular-nums mt-0.5">
-                          $380 USD
-                        </span>
+
+                        <div className="bg-white p-3.5 rounded-xl shadow-sm border border-[#e5e2e1] flex flex-col items-center w-full max-w-[220px]">
+                          <div className="w-full aspect-[4/3] rounded-lg overflow-hidden mb-3 bg-[#ebe7e7]">
+                            <ResilientImage
+                              src={cielProject.image}
+                              alt={cielProject.imageAlt}
+                              fallbackLabel="CIEL Outerwear"
+                            />
+                          </div>
+                          <span className="text-xs font-semibold text-[#1c1b1b]">
+                            Modular Wool Trench
+                          </span>
+                          <span className="text-[11px] text-[#595d6d] font-mono tabular-nums mt-0.5">
+                            $380 USD
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </button>
 
               {/* Card Meta Footer */}
               <div className="p-6 md:p-8 bg-white border-t border-[#e5e2e1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -283,7 +322,13 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     <span className="font-medium">Fashion &amp; Commerce</span>
                   </div>
                   <h3 className="font-display text-2xl font-bold tracking-tight text-[#1c1b1b]">
-                    CIEL
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(cielProject)}
+                      className="text-left hover:text-[#0050cb] transition-colors cursor-pointer"
+                    >
+                      CIEL
+                    </button>
                   </h3>
                   <p className="text-sm text-[#424656] mt-1">
                     A collection you can turn around in real-time interactive 3D.
@@ -293,9 +338,9 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                   <button
                     type="button"
                     onClick={() => onSelectProject(cielProject)}
-                    className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b] hover:border-[#0050cb] pb-0.5 transition-all cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b] hover:border-[#0050cb] pb-0.5 transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <span>Visit website</span>
+                    <span>View case study</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -308,29 +353,26 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
               <Reveal
                 as="article"
                 delay={0}
-                className="group bg-white rounded-2xl border border-[#e5e2e1] overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col"
+                className="group bg-white rounded-2xl border border-[#e5e2e1] overflow-hidden hover:shadow-lg flex flex-col"
               >
-                <div className="bg-[#0f172a] p-6 sm:p-10 aspect-[16/10] flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#0050cb]/25 via-transparent to-[#4b6170]/20" />
-                  <div className="w-full max-w-sm bg-[#18181b]/95 rounded-xl p-5 border border-white/10 shadow-xl relative z-10">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10 text-[11px] font-mono text-neutral-300">
-                      <span>Global Edge Mesh</span>
-                      <span className="tabular-nums text-[#b3c5ff]">99.98% SLA</span>
-                    </div>
-                    <div className="py-5 space-y-2.5">
-                      <div className="h-2 w-4/5 bg-white/10 rounded-full overflow-hidden">
-                        <div className="h-full bg-[#0066ff] w-4/5 rounded-full" />
-                      </div>
-                      <div className="h-2 w-3/5 bg-white/10 rounded-full overflow-hidden">
-                        <div className="h-full bg-[#cbe3f5] w-3/5 rounded-full" />
-                      </div>
-                    </div>
-                    <div className="flex justify-between items-center text-xs font-mono text-neutral-200 tabular-nums">
-                      <span>Latency: 1.2ms p99</span>
-                      <span className="text-[#b3c5ff]">Kinetix Edge</span>
-                    </div>
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(kinetixProject)}
+                  aria-label={`Open ${kinetixProject.title} case study`}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#0f172a] block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0050cb]"
+                >
+                  <ResilientImage
+                    src={kinetixProject.image}
+                    alt={kinetixProject.imageAlt}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    fallbackLabel={kinetixProject.title}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/95 tabular-nums">
+                    <span>Latency: 1.2ms p99</span>
+                    <span>140 Regions · 60fps</span>
                   </div>
-                </div>
+                </button>
 
                 <div className="p-6 md:p-8 flex-1 flex flex-col justify-between border-t border-[#e5e2e1] bg-white">
                   <div className="mb-6">
@@ -339,10 +381,18 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                         02
                       </span>
                       <span aria-hidden="true">/</span>
-                      <span className="font-medium">Autonomous Infrastructure</span>
+                      <span className="font-medium">
+                        Autonomous Infrastructure
+                      </span>
                     </div>
                     <h3 className="font-display text-2xl font-bold tracking-tight text-[#1c1b1b]">
-                      KINETIX
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(kinetixProject)}
+                        className="text-left hover:text-[#0050cb] transition-colors cursor-pointer"
+                      >
+                        KINETIX
+                      </button>
                     </h3>
                     <p className="text-sm text-[#424656] mt-1">
                       Real-time edge compute dashboard with ultra-low latency visualization.
@@ -352,9 +402,9 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     <button
                       type="button"
                       onClick={() => onSelectProject(kinetixProject)}
-                      className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b] hover:border-[#0050cb] pb-0.5 transition-all cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b] hover:border-[#0050cb] pb-0.5 transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <span>Visit website</span>
+                      <span>View case study</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -365,37 +415,26 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
               <Reveal
                 as="article"
                 delay={120}
-                className="group bg-white rounded-2xl border border-[#e5e2e1] overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col"
+                className="group bg-white rounded-2xl border border-[#e5e2e1] overflow-hidden hover:shadow-lg flex flex-col"
               >
-                <div className="bg-[#18181b] p-6 sm:p-10 aspect-[16/10] flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(203,227,245,0.16),transparent_65%)]" />
-                  <div className="w-full max-w-sm bg-[#27272a] p-6 rounded-xl border border-white/10 shadow-xl relative z-10 text-white">
-                    <span className="text-[11px] uppercase font-mono tracking-widest text-[#b3c5ff]">
-                      Spatial Interface
-                    </span>
-                    <div className="font-display text-xl sm:text-2xl font-bold tracking-tight mt-1.5 mb-4">
-                      Vesper Spatial OS
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 text-xs">
-                      <div className="p-3 bg-white/5 rounded-lg border border-white/10">
-                        <div className="text-neutral-400 text-[11px]">
-                          Viewport FPS
-                        </div>
-                        <div className="text-lg font-bold font-mono tabular-nums text-[#cbe3f5]">
-                          120.0
-                        </div>
-                      </div>
-                      <div className="p-3 bg-white/5 rounded-lg border border-white/10">
-                        <div className="text-neutral-400 text-[11px]">
-                          Spatial Nodes
-                        </div>
-                        <div className="text-lg font-bold font-mono tabular-nums text-white">
-                          1,420
-                        </div>
-                      </div>
-                    </div>
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(vesperProject)}
+                  aria-label={`Open ${vesperProject.title} case study`}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#18181b] block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0050cb]"
+                >
+                  <ResilientImage
+                    src={vesperProject.image}
+                    alt={vesperProject.imageAlt}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    fallbackLabel={vesperProject.title}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/95 tabular-nums">
+                    <span>Viewport: 120 fps</span>
+                    <span>1,420 Spatial Nodes</span>
                   </div>
-                </div>
+                </button>
 
                 <div className="p-6 md:p-8 flex-1 flex flex-col justify-between border-t border-[#e5e2e1] bg-white">
                   <div className="mb-6">
@@ -407,7 +446,13 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                       <span className="font-medium">Spatial Computing</span>
                     </div>
                     <h3 className="font-display text-2xl font-bold tracking-tight text-[#1c1b1b]">
-                      VESPER
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(vesperProject)}
+                        className="text-left hover:text-[#0050cb] transition-colors cursor-pointer"
+                      >
+                        VESPER
+                      </button>
                     </h3>
                     <p className="text-sm text-[#424656] mt-1">
                       Spatial design system and browser platform for vision-native apps.
@@ -417,9 +462,9 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     <button
                       type="button"
                       onClick={() => onSelectProject(vesperProject)}
-                      className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b] hover:border-[#0050cb] pb-0.5 transition-all cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#1c1b1b] hover:text-[#0050cb] border-b border-[#1c1b1b] hover:border-[#0050cb] pb-0.5 transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <span>Visit website</span>
+                      <span>View case study</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -440,7 +485,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
             <button
               type="button"
               onClick={() => onNavigate('process')}
-              className="self-start sm:self-auto min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#0050cb] hover:text-[#003fa4] transition-colors cursor-pointer"
+              className="self-start sm:self-auto min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#0050cb] hover:text-[#003fa4] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>View full 4-stage methodology</span>
               <ArrowRight className="w-4 h-4" />
@@ -488,8 +533,12 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
             </Reveal>
           </div>
 
-          <Reveal variant="fade" delay={120} className="mt-14 pt-6 border-t border-[#e5e2e1]">
-            <p className="text-xs sm:text-sm text-[#727687]">
+          <Reveal
+            variant="fade"
+            delay={120}
+            className="mt-14 pt-6 border-t border-[#e5e2e1]"
+          >
+            <p className="text-xs sm:text-sm text-[#595d6d]">
               Work begins once you approve the proposal and pay the project fee. Any additional work is quoted for your approval first.
             </p>
           </Reveal>
@@ -513,7 +562,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                   What are you building?
                 </h2>
                 <p className="text-base md:text-lg text-[#424656] mt-5 leading-relaxed">
-                  Describe your project below. We'll reply by email within 24 hours to discuss the scope and next steps.
+                  Describe your project below. We&apos;ll reply by email within 24 hours to discuss the scope and next steps.
                 </p>
               </div>
 
@@ -521,7 +570,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] text-xs font-medium text-[#1c1b1b] hover:border-[#1c1b1b] transition-colors cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] text-xs font-medium text-[#1c1b1b] hover:border-[#1c1b1b] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {copiedEmail ? (
                     <>
@@ -532,7 +581,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     <>
                       <Mail className="w-3.5 h-3.5 text-[#0050cb]" />
                       <span>alex@devlabs.studio</span>
-                      <Copy className="w-3 h-3 text-[#727687]" />
+                      <Copy className="w-3 h-3 text-[#595d6d]" />
                     </>
                   )}
                 </button>
@@ -540,10 +589,10 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                   href="https://linkedin.com"
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] text-xs font-medium text-[#1c1b1b] hover:border-[#1c1b1b] transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#e5e2e1] text-xs font-medium text-[#1c1b1b] hover:border-[#1c1b1b] transition-colors whitespace-nowrap"
                 >
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#727687]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#595d6d]" />
                 </a>
               </div>
 
@@ -557,7 +606,10 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
             {/* Right Scoping Form */}
             <Reveal delay={120} className="lg:col-span-7">
               {submitted ? (
-                <div className="bg-white p-8 rounded-2xl border border-[#e5e2e1] space-y-4">
+                <div
+                  role="status"
+                  className="bg-white p-8 rounded-2xl border border-[#e5e2e1] space-y-4"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-[#cbe3f5] flex items-center justify-center text-[#0050cb]">
                       <CheckCircle2 className="w-5 h-5" />
@@ -599,36 +651,59 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="home-name"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#424656]"
+                        className="block text-xs font-semibold tracking-wide text-[#424656]"
                       >
-                        Your name or business *
+                        Your name or business{' '}
+                        <span className="text-[#0050cb]">*</span>
                       </label>
                       <input
                         id="home-name"
                         type="text"
                         required
+                        aria-invalid={invalidField === 'name'}
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (invalidField === 'name') {
+                            setInvalidField('');
+                            setFormError('');
+                          }
+                        }}
                         placeholder="e.g. Acme Corp or Sarah Connor"
-                        className="w-full min-h-[46px] px-4 py-3 bg-[#f6f3f2] rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] placeholder:text-[#727687] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors"
+                        className={`w-full min-h-[46px] px-4 py-3 bg-[#f6f3f2] rounded-xl border text-sm text-[#1c1b1b] placeholder:text-[#595d6d] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors ${
+                          invalidField === 'name'
+                            ? 'border-[#ba1a1a]'
+                            : 'border-[#e5e2e1]'
+                        }`}
                       />
                     </div>
 
                     <div className="space-y-1.5">
                       <label
                         htmlFor="home-email"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#424656]"
+                        className="block text-xs font-semibold tracking-wide text-[#424656]"
                       >
-                        Your email *
+                        Your email <span className="text-[#0050cb]">*</span>
                       </label>
                       <input
                         id="home-email"
                         type="email"
                         required
+                        aria-invalid={invalidField === 'email'}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (invalidField === 'email') {
+                            setInvalidField('');
+                            setFormError('');
+                          }
+                        }}
                         placeholder="you@example.com"
-                        className="w-full min-h-[46px] px-4 py-3 bg-[#f6f3f2] rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] placeholder:text-[#727687] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors"
+                        className={`w-full min-h-[46px] px-4 py-3 bg-[#f6f3f2] rounded-xl border text-sm text-[#1c1b1b] placeholder:text-[#595d6d] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors ${
+                          invalidField === 'email'
+                            ? 'border-[#ba1a1a]'
+                            : 'border-[#e5e2e1]'
+                        }`}
                       />
                     </div>
                   </div>
@@ -637,23 +712,34 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="home-service"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#424656]"
+                        className="block text-xs font-semibold tracking-wide text-[#424656]"
                       >
                         Service (optional)
                       </label>
-                      <select
-                        id="home-service"
-                        value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        className="w-full min-h-[46px] px-4 py-3 bg-[#f6f3f2] rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors cursor-pointer"
-                      >
-                        <option value="">Not sure yet</option>
-                        <option value="website">New custom business website</option>
-                        <option value="ecommerce">Online store &amp; headless commerce</option>
-                        <option value="3d-interactive">3D, WebGL &amp; interactive experience</option>
-                        <option value="design-system">Full brand design system &amp; engineering</option>
-                      </select>
-                      <p className="text-[11px] text-[#727687]">
+                      <div className="relative">
+                        <select
+                          id="home-service"
+                          value={service}
+                          onChange={(e) => setService(e.target.value)}
+                          className="w-full min-h-[46px] appearance-none px-4 py-3 pr-10 bg-[#f6f3f2] rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors cursor-pointer"
+                        >
+                          <option value="">Not sure yet</option>
+                          <option value="website">
+                            New custom business website
+                          </option>
+                          <option value="ecommerce">
+                            Online store &amp; headless commerce
+                          </option>
+                          <option value="3d-interactive">
+                            3D, WebGL &amp; interactive experience
+                          </option>
+                          <option value="design-system">
+                            Full brand design system &amp; engineering
+                          </option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#595d6d] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                      <p className="text-[11px] text-[#595d6d]">
                         Business websites from USD 2,500. Online stores from USD 4,000.
                       </p>
                     </div>
@@ -661,48 +747,72 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="home-budget"
-                        className="block text-xs font-semibold uppercase tracking-wider text-[#424656]"
+                        className="block text-xs font-semibold tracking-wide text-[#424656]"
                       >
                         Budget
                       </label>
-                      <select
-                        id="home-budget"
-                        value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
-                        className="w-full min-h-[46px] px-4 py-3 bg-[#f6f3f2] rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors cursor-pointer"
-                      >
-                        <option value="">Choose a range</option>
-                        <option value="2.5k-5k">USD 2,500 – 5,000</option>
-                        <option value="5k-10k">USD 5,000 – 10,000</option>
-                        <option value="10k-25k">USD 10,000 – 25,000</option>
-                        <option value="25k+">Over USD 25,000</option>
-                      </select>
-                      <p className="text-[11px] text-[#727687]">
+                      <div className="relative">
+                        <select
+                          id="home-budget"
+                          value={budget}
+                          onChange={(e) => setBudget(e.target.value)}
+                          className="w-full min-h-[46px] appearance-none px-4 py-3 pr-10 bg-[#f6f3f2] rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors cursor-pointer"
+                        >
+                          <option value="">Choose a range</option>
+                          <option value="2.5k-5k">USD 2,500 – 5,000</option>
+                          <option value="5k-10k">USD 5,000 – 10,000</option>
+                          <option value="10k-25k">USD 10,000 – 25,000</option>
+                          <option value="25k+">Over USD 25,000</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#595d6d] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                      <p className="text-[11px] text-[#595d6d]">
                         Projects start at USD 2,500.
                       </p>
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label
-                      htmlFor="home-description"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#424656]"
-                    >
-                      What would you like us to build? *
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="home-description"
+                        className="block text-xs font-semibold tracking-wide text-[#424656]"
+                      >
+                        What would you like us to build?{' '}
+                        <span className="text-[#0050cb]">*</span>
+                      </label>
+                      <span className="font-mono text-xs text-[#595d6d] tabular-nums">
+                        {description.length} / 1500
+                      </span>
+                    </div>
                     <textarea
                       id="home-description"
                       rows={4}
+                      maxLength={1500}
                       required
+                      aria-invalid={invalidField === 'description'}
                       value={description}
-                      onChange={(e) => setDescription(e.target.value)}
+                      onChange={(e) => {
+                        setDescription(e.target.value);
+                        if (invalidField === 'description') {
+                          setInvalidField('');
+                          setFormError('');
+                        }
+                      }}
                       placeholder="Tell us about your business and what you need. Include a website link or references if you have them."
-                      className="w-full px-4 py-3 bg-[#f6f3f2] rounded-xl border border-[#e5e2e1] text-sm text-[#1c1b1b] placeholder:text-[#727687] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors resize-y"
+                      className={`w-full px-4 py-3 bg-[#f6f3f2] rounded-xl border text-sm text-[#1c1b1b] placeholder:text-[#595d6d] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors resize-y ${
+                        invalidField === 'description'
+                          ? 'border-[#ba1a1a]'
+                          : 'border-[#e5e2e1]'
+                      }`}
                     />
                   </div>
 
                   {formError && (
-                    <p className="text-xs font-medium text-[#ba1a1a]">
+                    <p
+                      role="alert"
+                      className="text-xs font-medium text-[#ba1a1a]"
+                    >
                       {formError}
                     </p>
                   )}

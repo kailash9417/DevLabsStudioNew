@@ -1,13 +1,14 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   CheckCircle2,
   Code2,
   Gauge,
   PackageCheck,
   ShieldCheck,
 } from 'lucide-react';
-import { SERVICE_PILLARS, TECH_STACK } from '../data/studioData';
+import { SERVICE_PILLARS } from '../data/studioData';
 import { PageRoute } from '../types';
 import { Reveal } from '../components/Reveal';
 
@@ -15,6 +16,19 @@ interface ServicesPageProps {
   onNavigate: (page: PageRoute) => void;
   onInitiateSprint: (serviceFormValue: string, serviceTitle: string) => void;
 }
+
+const TOOLING_STACK = [
+  { name: 'React', layer: 'UI Runtime' },
+  { name: 'Next.js', layer: 'Edge SSR' },
+  { name: 'TypeScript', layer: 'Strict Typing' },
+  { name: 'Tailwind CSS', layer: 'Design Tokens' },
+  { name: 'Three.js', layer: '3D Engine' },
+  { name: 'WebGL', layer: 'Custom Shaders' },
+  { name: 'Shopify', layer: 'Headless Store' },
+  { name: 'Node.js', layer: 'API Runtime' },
+  { name: 'PostgreSQL', layer: 'Relational DB' },
+  { name: 'Figma', layer: 'Design Systems' },
+];
 
 export function ServicesPage({
   onNavigate,
@@ -28,7 +42,7 @@ export function ServicesPage({
         <section className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-8 pb-14 lg:pt-16 lg:pb-20 w-full">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="max-w-3xl space-y-5">
-              <p className="text-xs uppercase tracking-widest text-[#0050cb] font-semibold">
+              <p className="text-xs tracking-wider text-[#0050cb] font-semibold">
                 Capabilities &amp; Expertise
               </p>
               <h1
@@ -45,11 +59,11 @@ export function ServicesPage({
             {/* Studio Metric Card */}
             <div className="bg-white border border-[#e5e2e1] p-6 rounded-2xl flex flex-col gap-4 min-w-[270px] shadow-xs">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#727687] uppercase tracking-wider font-medium">
+                <span className="text-[#595d6d] font-medium">
                   Engineering SLA
                 </span>
                 <span className="font-semibold text-[#0050cb]">
-                  Top 1% Craft
+                  Verified Benchmarks
                 </span>
               </div>
               <div className="flex items-baseline gap-2">
@@ -57,7 +71,7 @@ export function ServicesPage({
                   99.4
                 </span>
                 <span className="text-sm font-semibold text-[#424656]">
-                  / 100 Perf Avg
+                  / 100 Lighthouse Avg
                 </span>
               </div>
               <div className="w-full bg-[#ebe7e7] h-1.5 rounded-full overflow-hidden">
@@ -98,13 +112,13 @@ export function ServicesPage({
             <Reveal
               key={pillar.id}
               as="article"
-              className="group bg-white hover:bg-[#f6f3f2]/70 transition-all duration-300 rounded-2xl border border-[#e5e2e1] p-6 sm:p-8 lg:p-10 relative overflow-hidden"
+              className="group bg-white hover:bg-[#f6f3f2]/70 rounded-2xl border border-[#e5e2e1] p-6 sm:p-8 lg:p-10 relative overflow-hidden"
             >
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
                 <div className="space-y-4 max-w-2xl">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-sm font-bold text-[#0050cb] tabular-nums">
-                      {pillar.number} /
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-sm font-bold text-[#0050cb] tabular-nums shrink-0">
+                      {pillar.number}.
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1c1b1b] tracking-tight">
                       {pillar.title}
@@ -114,34 +128,32 @@ export function ServicesPage({
                     {pillar.description}
                   </p>
 
-                  {/* Deliverables List */}
-                  <div className="pt-3">
-                    <span className="text-xs text-[#727687] uppercase tracking-wider block mb-3 font-semibold">
+                  {/* Clean Checklist Deliverables (Zero-Pill) */}
+                  <div className="pt-4 border-t border-[#f0edec]">
+                    <span className="text-xs text-[#595d6d] block mb-3 font-semibold">
                       Included Deliverables
                     </span>
-                    <div className="flex flex-wrap gap-2">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#1c1b1b]">
                       {pillar.deliverables.map((item) => (
-                        <span
-                          key={item}
-                          className="px-3 py-1.5 rounded-lg bg-[#f0edec] text-[#1c1b1b] text-xs sm:text-sm font-medium"
-                        >
-                          {item}
-                        </span>
+                        <li key={item} className="flex items-start gap-2">
+                          <Check className="w-4 h-4 text-[#0050cb] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
 
                 {/* Pricing & Action Column */}
                 <div className="flex flex-col lg:items-end justify-between self-stretch pt-5 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-[#e5e2e1] shrink-0 lg:min-w-[230px]">
                   <div className="lg:text-right mb-6 lg:mb-0">
-                    <span className="text-xs text-[#424656] uppercase tracking-wider block">
+                    <span className="text-xs text-[#595d6d] block">
                       Starting from
                     </span>
                     <div className="font-display text-3xl sm:text-4xl font-bold text-[#1c1b1b] mt-1 tabular-nums">
                       {pillar.startingPrice}
                     </div>
-                    <span className="text-xs text-[#727687] block mt-1">
+                    <span className="text-xs text-[#595d6d] block mt-1">
                       {pillar.typicalSprint}
                     </span>
                   </div>
@@ -153,7 +165,7 @@ export function ServicesPage({
                     }
                     className="min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#18181b] hover:bg-[#313030] text-white text-sm font-semibold px-6 py-3 rounded-full transition-colors w-full sm:w-auto cursor-pointer whitespace-nowrap"
                   >
-                    <span>Initiate Sprint</span>
+                    <span>Request sprint quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -166,10 +178,13 @@ export function ServicesPage({
       {/* Editorial Visual Break: Engineering Standards */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pb-20 w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Reveal delay={0} className="bg-white border border-[#e5e2e1] p-7 rounded-2xl flex flex-col justify-between min-h-[240px]">
+          <Reveal
+            delay={0}
+            className="bg-white border border-[#e5e2e1] p-7 rounded-2xl flex flex-col justify-between min-h-[240px]"
+          >
             <div className="flex items-center justify-between text-[#424656]">
               <Code2 className="w-6 h-6 text-[#0050cb]" />
-              <span className="text-xs uppercase tracking-wider text-[#727687] font-semibold">
+              <span className="text-xs text-[#595d6d] font-semibold">
                 Stack Core
               </span>
             </div>
@@ -181,15 +196,18 @@ export function ServicesPage({
                 Strict end-to-end typing from database models to frontend components for zero-drift reliability.
               </p>
             </div>
-            <div className="text-xs font-mono text-[#727687]">
+            <div className="text-xs font-mono text-[#595d6d]">
               Strict Schema · Zero Any
             </div>
           </Reveal>
 
-          <Reveal delay={100} className="bg-white border border-[#e5e2e1] p-7 rounded-2xl flex flex-col justify-between min-h-[240px]">
+          <Reveal
+            delay={100}
+            className="bg-white border border-[#e5e2e1] p-7 rounded-2xl flex flex-col justify-between min-h-[240px]"
+          >
             <div className="flex items-center justify-between text-[#424656]">
               <Gauge className="w-6 h-6 text-[#0050cb]" />
-              <span className="text-xs uppercase tracking-wider text-[#727687] font-semibold">
+              <span className="text-xs text-[#595d6d] font-semibold">
                 Measurement
               </span>
             </div>
@@ -206,10 +224,13 @@ export function ServicesPage({
             </div>
           </Reveal>
 
-          <Reveal delay={200} className="bg-white border border-[#e5e2e1] p-7 rounded-2xl flex flex-col justify-between min-h-[240px]">
+          <Reveal
+            delay={200}
+            className="bg-white border border-[#e5e2e1] p-7 rounded-2xl flex flex-col justify-between min-h-[240px]"
+          >
             <div className="flex items-center justify-between text-[#424656]">
               <PackageCheck className="w-6 h-6 text-[#0050cb]" />
-              <span className="text-xs uppercase tracking-wider text-[#727687] font-semibold">
+              <span className="text-xs text-[#595d6d] font-semibold">
                 Delivery
               </span>
             </div>
@@ -233,7 +254,7 @@ export function ServicesPage({
         <Reveal className="bg-white border border-[#e5e2e1] rounded-2xl p-7 sm:p-10 lg:p-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#e5e2e1]">
             <div>
-              <span className="text-xs text-[#727687] uppercase tracking-wider block font-semibold mb-2">
+              <span className="text-xs text-[#595d6d] block font-semibold mb-2">
                 Tooling Architecture
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1c1b1b]">
@@ -246,15 +267,15 @@ export function ServicesPage({
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 pt-8">
-            {TECH_STACK.map((tool) => (
+            {TOOLING_STACK.map((tool) => (
               <div
-                key={tool}
-                className="flex items-center gap-3 p-4 rounded-xl bg-[#f6f3f2] border border-[#e5e2e1]/70"
+                key={tool.name}
+                className="flex flex-col gap-0.5 p-4 rounded-xl bg-[#f6f3f2] border border-[#e5e2e1]/70"
               >
-                <span className="w-2 h-2 rounded-full bg-[#0050cb] shrink-0" />
                 <span className="text-sm font-semibold text-[#1c1b1b]">
-                  {tool}
+                  {tool.name}
                 </span>
+                <span className="text-xs text-[#595d6d]">{tool.layer}</span>
               </div>
             ))}
           </div>
@@ -266,7 +287,7 @@ export function ServicesPage({
         <Reveal className="bg-[#f0edec] border border-[#e5e2e1] rounded-2xl p-7 sm:p-10 lg:p-12">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-[#0050cb] text-xs uppercase tracking-wider font-semibold">
+              <div className="inline-flex items-center gap-2 text-[#0050cb] text-xs font-semibold">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Honest Scope Discipline</span>
               </div>
@@ -280,7 +301,7 @@ export function ServicesPage({
 
             <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
               <div className="bg-white border border-[#e5e2e1] px-5 py-4 rounded-xl">
-                <span className="text-xs text-[#727687] uppercase tracking-wider block">
+                <span className="text-xs text-[#595d6d] block">
                   Payment Structure
                 </span>
                 <span className="font-display text-lg font-bold text-[#1c1b1b] mt-0.5 block">
@@ -288,7 +309,7 @@ export function ServicesPage({
                 </span>
               </div>
               <div className="bg-white border border-[#e5e2e1] px-5 py-4 rounded-xl">
-                <span className="text-xs text-[#727687] uppercase tracking-wider block">
+                <span className="text-xs text-[#595d6d] block">
                   Contract Terms
                 </span>
                 <span className="font-display text-lg font-bold text-[#1c1b1b] mt-0.5 block">
@@ -308,7 +329,7 @@ export function ServicesPage({
         >
           <div className="absolute -right-24 -bottom-24 w-72 h-72 bg-[#0050cb]/25 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl space-y-5">
-            <span className="text-xs uppercase tracking-wider text-[#cee6f8] font-semibold block">
+            <span className="text-xs text-[#cee6f8] font-semibold block">
               Direct Founder Access
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
@@ -321,7 +342,7 @@ export function ServicesPage({
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="min-h-[48px] inline-flex items-center gap-2 bg-[#0066ff] hover:bg-[#0050cb] text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-colors cursor-pointer"
+                className="min-h-[48px] inline-flex items-center gap-2 bg-[#0066ff] hover:bg-[#0050cb] text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Request an Itemized Quote</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -329,7 +350,7 @@ export function ServicesPage({
               <button
                 type="button"
                 onClick={() => onNavigate('portfolio')}
-                className="min-h-[48px] inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-6 py-3.5 rounded-full transition-colors cursor-pointer"
+                className="min-h-[48px] inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-6 py-3.5 rounded-full transition-colors cursor-pointer whitespace-nowrap"
               >
                 <CheckCircle2 className="w-4 h-4 text-[#cee6f8]" />
                 <span>Explore Work Archive</span>

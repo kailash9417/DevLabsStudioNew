@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { LegalModal } from './components/LegalModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { ProjectModal } from './components/ProjectModal';
+import { PORTFOLIO_PROJECTS } from './data/studioData';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
@@ -20,6 +21,15 @@ const VALID_ROUTES: PageRoute[] = [
   'about',
   'contact',
 ];
+
+const ROUTE_TITLES: Record<PageRoute, string> = {
+  home: 'DevLabs — Independent Web Design & Engineering Studio',
+  portfolio: 'Portfolio — DevLabs Studio',
+  process: 'Process — DevLabs Studio',
+  services: 'Services — DevLabs Studio',
+  about: 'About — DevLabs Studio',
+  contact: 'Contact & Project Inquiry — DevLabs Studio',
+};
 
 function getRouteFromHash(): PageRoute {
   const hash = window.location.hash.replace('#', '').toLowerCase() as PageRoute;
@@ -50,47 +60,76 @@ export default function App() {
   const [quotePrefill, setQuotePrefill] = useState<{
     service: string;
     brief: string;
-  }>({ service: '', brief: '' });
+    nonce: number;
+  }>({ service: '', brief: '', nonce: 0 });
 
   useEffect(() => {
-    const onHashChange = () => {
-      setCurrentPage(getRouteFromHash());
+    document.title = ROUTE_TITLES[currentPage];
+  }, [currentPage]);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const next = getRouteFromHash();
+      setCurrentPage(next);
+      window.scrollTo(0, 0);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
-  const navigate = useCallback((page: PageRoute) => {
+  const navigate = useCallback((page: PageRoute, preservePrefill = false) => {
+    if (page === 'contact' && !preservePrefill) {
+      setQuotePrefill((prev) => ({ service: '', brief: '', nonce: prev.nonce + 1 }));
+    }
     setCurrentPage(page);
     if (window.location.hash !== `#${page}`) {
       window.history.pushState(null, '', `#${page}`);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }, []);
 
   const handleRequestSimilarProject = useCallback(
     (serviceType: string, projectTitle: string) => {
       const normalizedService = mapProjectServiceToContactOption(serviceType);
-      setQuotePrefill({
+      setQuotePrefill((prev) => ({
         service: normalizedService,
         brief: `Interested in a build inspired by ${projectTitle}. `,
-      });
+        nonce: prev.nonce + 1,
+      }));
       setSelectedProject(null);
-      navigate('contact');
+      navigate('contact', true);
     },
     [navigate],
   );
 
   const handleInitiateSprint = useCallback(
     (serviceFormValue: string, serviceTitle: string) => {
-      setQuotePrefill({
+      setQuotePrefill((prev) => ({
         service: serviceFormValue,
         brief: `Sprint inquiry for ${serviceTitle}: `,
-      });
-      navigate('contact');
+        nonce: prev.nonce + 1,
+      }));
+      navigate('contact', true);
     },
     [navigate],
   );
+
+  const handleStepProject = useCallback((direction: 'prev' | 'next') => {
+    setSelectedProject((current) => {
+      if (!current) return null;
+      const idx = PORTFOLIO_PROJECTS.findIndex((p) => p.id === current.id);
+      if (idx === -1) return current;
+      const nextIdx =
+        direction === 'next'
+          ? (idx + 1) % PORTFOLIO_PROJECTS.length
+          : (idx - 1 + PORTFOLIO_PROJECTS.length) % PORTFOLIO_PROJECTS.length;
+      return PORTFOLIO_PROJECTS[nextIdx];
+    });
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fcf9f8] text-[#1c1b1b] selection:bg-[#0050cb] selection:text-white">
@@ -126,6 +165,7 @@ export default function App() {
         {currentPage === 'about' && <AboutPage onNavigate={navigate} />}
         {currentPage === 'contact' && (
           <ContactPage
+            key={quotePrefill.nonce}
             initialService={quotePrefill.service}
             initialBriefPrefix={quotePrefill.brief}
           />
@@ -140,6 +180,7 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onRequestQuote={handleRequestSimilarProject}
+        onStepProject={handleStepProject}
       />
 
       <LegalModal type={legalModal} onClose={() => setLegalModal(null)} />

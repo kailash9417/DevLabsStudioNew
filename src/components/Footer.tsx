@@ -61,8 +61,13 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
                       setEmail(e.target.value);
                       if (status === 'error') setStatus('idle');
                     }}
+                    aria-invalid={status === 'error'}
                     placeholder="you@company.com"
-                    className="flex-1 min-h-[44px] bg-[#f6f3f2] px-4 py-2.5 rounded-full border border-[#e5e2e1] text-sm text-[#1c1b1b] placeholder:text-[#727687] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors"
+                    className={`flex-1 min-h-[44px] bg-[#f6f3f2] px-4 py-2.5 rounded-full border text-sm text-[#1c1b1b] placeholder:text-[#595d6d] focus:outline-none focus:ring-2 focus:ring-[#0050cb] focus:bg-white transition-colors ${
+                      status === 'error'
+                        ? 'border-[#ba1a1a]'
+                        : 'border-[#e5e2e1]'
+                    }`}
                   />
                   <button
                     type="submit"
@@ -72,14 +77,16 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
                   </button>
                 </div>
                 {status === 'error' && (
-                  <p className="text-xs text-[#ba1a1a] pl-2">{errorMsg}</p>
+                  <p role="alert" className="text-xs text-[#ba1a1a] pl-2">
+                    {errorMsg}
+                  </p>
                 )}
-                <p className="text-xs text-[#727687] pl-2">
+                <p className="text-xs text-[#595d6d] pl-2">
                   Unsubscribe anytime.{' '}
                   <button
                     type="button"
                     onClick={() => onOpenLegal('privacy')}
-                    className="underline hover:text-[#1c1b1b] transition-colors"
+                    className="underline hover:text-[#1c1b1b] transition-colors cursor-pointer"
                   >
                     Privacy policy
                   </button>
@@ -202,7 +209,7 @@ export function Footer({ onNavigate, onOpenLegal }: FooterProps) {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#727687]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#595d6d]">
           <p>© 2026 DevLabs Studio. All rights reserved.</p>
           <p>Independent studio. Working worldwide.</p>
         </div>

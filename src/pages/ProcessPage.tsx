@@ -40,7 +40,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
           {/* 3-Metric Strip */}
           <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-8 bg-white border border-[#e5e2e1] p-4 sm:p-6 rounded-xl max-w-3xl">
             <div>
-              <div className="text-[11px] sm:text-xs uppercase tracking-wider text-[#727687] mb-1">
+              <div className="text-[11px] sm:text-xs uppercase tracking-wider text-[#595d6d] mb-1">
                 Pacing
               </div>
               <div className="font-display text-base sm:text-2xl font-bold text-[#1c1b1b] tabular-nums">
@@ -48,7 +48,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
               </div>
             </div>
             <div className="border-l border-[#e5e2e1] pl-3 sm:pl-6">
-              <div className="text-[11px] sm:text-xs uppercase tracking-wider text-[#727687] mb-1">
+              <div className="text-[11px] sm:text-xs uppercase tracking-wider text-[#595d6d] mb-1">
                 Pricing Model
               </div>
               <div className="font-display text-base sm:text-2xl font-bold text-[#1c1b1b]">
@@ -56,7 +56,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
               </div>
             </div>
             <div className="border-l border-[#e5e2e1] pl-3 sm:pl-6">
-              <div className="text-[11px] sm:text-xs uppercase tracking-wider text-[#727687] mb-1">
+              <div className="text-[11px] sm:text-xs uppercase tracking-wider text-[#595d6d] mb-1">
                 Ownership
               </div>
               <div className="font-display text-base sm:text-2xl font-bold text-[#0050cb] tabular-nums">
@@ -104,7 +104,7 @@ export function ProcessPage({ onNavigate }: ProcessPageProps) {
                       {stage.badge}
                     </span>
                   </div>
-                  <span className="font-mono text-xs text-[#727687] tabular-nums">
+                  <span className="font-mono text-xs text-[#595d6d] tabular-nums">
                     {stage.timeline}
                   </span>
                 </div>

@@ -20,11 +20,17 @@ export function LegalModal({ type, onClose }: LegalModalProps) {
   useEffect(() => {
     if (!type) return;
     setSavedNotice(false);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [type, onClose]);
 
   if (!type) return null;

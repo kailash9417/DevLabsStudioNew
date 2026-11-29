@@ -111,8 +111,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             alt="Architectural minimalist design studio interior in soft daylight with oak worktables and dual monitors"
             className="w-full h-full object-cover"
             fallbackLabel="DevLabs Studio Space"
+            priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#18181b]/70 via-[#18181b]/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#18181b]/80 via-[#18181b]/20 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 text-white">
             <p className="font-mono text-xs uppercase tracking-wider text-[#ebe7e7] mb-1">
               Studio Environment · 01
@@ -304,21 +305,20 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] grayscale contrast-115"
                   fallbackLabel={member.name}
                 />
-                <div className="absolute top-4 left-4">
-                  <span className="px-2.5 py-1 rounded bg-[#18181b]/85 backdrop-blur-sm text-white text-xs font-medium">
-                    {member.badge}
-                  </span>
-                </div>
               </div>
 
               <div className="p-6 flex flex-col flex-1 justify-between">
                 <div>
+                  <div className="flex items-center gap-2 text-xs text-[#0050cb] font-semibold mb-1.5">
+                    <span>{member.badge}</span>
+                    <span aria-hidden="true" className="text-[#c2c6d8]">
+                      ·
+                    </span>
+                    <span className="text-[#424656]">{member.role}</span>
+                  </div>
                   <h3 className="font-display text-xl font-bold text-[#1c1b1b]">
                     {member.name}
                   </h3>
-                  <p className="text-xs text-[#0050cb] uppercase tracking-wider font-semibold mt-1">
-                    {member.role}
-                  </p>
                   <p className="text-sm text-[#424656] mt-3 leading-relaxed">
                     {member.bio}
                   </p>
